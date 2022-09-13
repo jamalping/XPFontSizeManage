@@ -40,12 +40,12 @@
 		607FACE51AFB9204008FA782 /* XPFontSizeManage_Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XPFontSizeManage_Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
-		6688EBE809D0A1E04F71C167 /* XPFontSizeManage.podspec */ = {isa = PBXFileReference; includeInIndex = 1; name = XPFontSizeManage.podspec; path = ../XPFontSizeManage.podspec; sourceTree = "<group>"; };
+		6688EBE809D0A1E04F71C167 /* XPFontSizeManage.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = XPFontSizeManage.podspec; path = ../XPFontSizeManage.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		74DC3321737613BE0686E6AC /* Pods_XPFontSizeManage_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_XPFontSizeManage_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		75BA94FC0DF0A2D5F97198E2 /* Pods-XPFontSizeManage_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Tests.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Tests/Pods-XPFontSizeManage_Tests.release.xcconfig"; sourceTree = "<group>"; };
-		957DE5261C3384E88952C6FF /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; name = README.md; path = ../README.md; sourceTree = "<group>"; };
+		957DE5261C3384E88952C6FF /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		AFCE6BB1C876EC8D0AC71336 /* Pods-XPFontSizeManage_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Example.debug.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example.debug.xcconfig"; sourceTree = "<group>"; };
-		B5FF464DD8E8E18E2A4B9EFF /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		B5FF464DD8E8E18E2A4B9EFF /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 		F51C3EE79C6F4F9B6226F3D7 /* Pods_XPFontSizeManage_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_XPFontSizeManage_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -147,7 +147,6 @@
 				05301D493AC541503E0E85A0 /* Pods-XPFontSizeManage_Tests.debug.xcconfig */,
 				75BA94FC0DF0A2D5F97198E2 /* Pods-XPFontSizeManage_Tests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -227,6 +226,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -479,6 +479,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = XPFontSizeManage/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.$(PRODUCT_NAME:rfc1034identifier)";
@@ -494,6 +495,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = XPFontSizeManage/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.$(PRODUCT_NAME:rfc1034identifier)";

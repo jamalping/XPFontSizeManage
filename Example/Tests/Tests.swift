@@ -1,5 +1,4 @@
 import XCTest
-import XPFontSizeManage
 
 class Tests: XCTestCase {
     

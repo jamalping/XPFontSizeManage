@@ -7,12 +7,23 @@
 //
 
 import UIKit
+import XPFontSizeManage
 
 class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
+        
+        let label = UILabel.init(frame: CGRect.init(x: 100, y: 100, width: 100, height: 30))
+        label.text = "label"
+        label.fontSize = MixFont.init(normal: UIFont.systemFont(ofSize: 13), night: UIFont.systemFont(ofSize: 20))
+        view.addSubview(label)
+        
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        XPFontSizeManage.XPFontSizeManege.switchFontSize()
     }
 
     override func didReceiveMemoryWarning() {
