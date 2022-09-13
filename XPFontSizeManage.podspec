@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
   s.name         = "XPFontSizeManage"
-  s.version      = "0.0.1"
+  s.version      = "0.0.2"
   s.summary      = "XPFontSizeManage."
 
   s.description  = <<-DESC
@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
 
   s.homepage     = "https://gitee.com/jamalping/XPFontSizeManage"
 
-  s.license      = { :type =  > "MIT", :file => "FILE_LICENSE" }
+  s.license      = { :type => "MIT", :file => "FILE_LICENSE" }
 
   s.author       = "jamalping"
 
@@ -22,7 +22,7 @@ Pod::Spec.new do |s|
   # s.watchos.deployment_target = '2.0'
   # s.tvos.deployment_target = '9.0'
 
-  s.source       = { :git => "git@gitee.com:jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
+  s.source       = { :git => "https://gitee.com/jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
 
   s.source_files = "XPFontSizeManage/Classes/**/*"
 

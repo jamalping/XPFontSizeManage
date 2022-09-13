@@ -13,7 +13,6 @@
 		607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
 		607FACEC1AFB9204008FA782 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACEB1AFB9204008FA782 /* Tests.swift */; };
-		8A79A33837B2FE7F798D97D8 /* Pods_XPFontSizeManage_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74DC3321737613BE0686E6AC /* Pods_XPFontSizeManage_Tests.framework */; };
 		9E36466464A337BF54780710 /* Pods_XPFontSizeManage_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F51C3EE79C6F4F9B6226F3D7 /* Pods_XPFontSizeManage_Example.framework */; };
 /* End PBXBuildFile section */
 
@@ -28,7 +27,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		05301D493AC541503E0E85A0 /* Pods-XPFontSizeManage_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Tests.debug.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Tests/Pods-XPFontSizeManage_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		486F1DE3FC61CF7B8A81182A /* Pods-XPFontSizeManage_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Example.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example.release.xcconfig"; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* XPFontSizeManage_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XPFontSizeManage_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -41,8 +39,6 @@
 		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
 		6688EBE809D0A1E04F71C167 /* XPFontSizeManage.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = XPFontSizeManage.podspec; path = ../XPFontSizeManage.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		74DC3321737613BE0686E6AC /* Pods_XPFontSizeManage_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_XPFontSizeManage_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		75BA94FC0DF0A2D5F97198E2 /* Pods-XPFontSizeManage_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Tests.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Tests/Pods-XPFontSizeManage_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		957DE5261C3384E88952C6FF /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		AFCE6BB1C876EC8D0AC71336 /* Pods-XPFontSizeManage_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Example.debug.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		B5FF464DD8E8E18E2A4B9EFF /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
@@ -62,7 +58,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A79A33837B2FE7F798D97D8 /* Pods_XPFontSizeManage_Tests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -144,8 +139,6 @@
 			children = (
 				AFCE6BB1C876EC8D0AC71336 /* Pods-XPFontSizeManage_Example.debug.xcconfig */,
 				486F1DE3FC61CF7B8A81182A /* Pods-XPFontSizeManage_Example.release.xcconfig */,
-				05301D493AC541503E0E85A0 /* Pods-XPFontSizeManage_Tests.debug.xcconfig */,
-				75BA94FC0DF0A2D5F97198E2 /* Pods-XPFontSizeManage_Tests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -154,7 +147,6 @@
 			isa = PBXGroup;
 			children = (
 				F51C3EE79C6F4F9B6226F3D7 /* Pods_XPFontSizeManage_Example.framework */,
-				74DC3321737613BE0686E6AC /* Pods_XPFontSizeManage_Tests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -185,7 +177,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "XPFontSizeManage_Tests" */;
 			buildPhases = (
-				961F55A24F56AA7FCF50BB6F /* [CP] Check Pods Manifest.lock */,
 				607FACE11AFB9204008FA782 /* Sources */,
 				607FACE21AFB9204008FA782 /* Frameworks */,
 				607FACE31AFB9204008FA782 /* Resources */,
@@ -278,28 +269,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		961F55A24F56AA7FCF50BB6F /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-XPFontSizeManage_Tests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C09CD69F874161F44F10FE43 /* [CP] Check Pods Manifest.lock */ = {
@@ -507,7 +476,6 @@
 		};
 		607FACF31AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 05301D493AC541503E0E85A0 /* Pods-XPFontSizeManage_Tests.debug.xcconfig */;
 			buildSettings = {
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
@@ -529,7 +497,6 @@
 		};
 		607FACF41AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 75BA94FC0DF0A2D5F97198E2 /* Pods-XPFontSizeManage_Tests.release.xcconfig */;
 			buildSettings = {
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
