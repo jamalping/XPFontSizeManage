@@ -8,15 +8,18 @@
 import UIKit
 
 public extension UILabel {
+    struct key {
+        static  var font = "font"
+    }
     var fontSize: MixFont? {
         get {
-            objc_getAssociatedObject(self, &Keys.font) as? MixFont
+            objc_getAssociatedObject(self, &key.font) as? MixFont
         }
         set {
             font = newValue?.unfold()
-            objc_setAssociatedObject(self, &Keys.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-            
-            NotificationCenter.default.addObserver(self, selector: #selector(updateFontSize), name: NSNotification.Name(rawValue: FontSizeChangeNotification), object: nil)
+            objc_setAssociatedObject(self, &key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    
+            addObserver(#selector(updateFontSize))
         }
     }
     
@@ -26,3 +29,6 @@ public extension UILabel {
         }
     }
 }
+
+
+

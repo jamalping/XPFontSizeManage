@@ -9,29 +9,36 @@ import UIKit
 
 public class MixedResource<T> {
     public let normalResource: T
-    public let nightResource: T
-    public init(normal: T, night: T) {
+    public let otherResource: T
+    public init(normal: T, other: T) {
         normalResource = normal
-        nightResource = night
+        otherResource = other
     }
 
     public func unfold() -> T {
-        switch XPFontSizeManege.fontSize {
+        switch AAFontSizeManager.fontSize {
         case .normal: return normalResource
-        case .large:  return nightResource
+        case .large:  return otherResource
         }
     }
 }
 
+/// 暂时没用
 public class MixColor: MixedResource<UIColor> {
-    public override init(normal: UIColor, night: UIColor) {
-        super.init(normal: normal, night: night)
+    public override init(normal: UIColor, other: UIColor) {
+        super.init(normal: normal, other: other)
     }
 }
 
 public class MixFont: MixedResource<UIFont> {
-    public override init(normal: UIFont, night: UIFont) {
-        super.init(normal: normal, night: night)
+    public override init(normal: UIFont, other: UIFont) {
+        super.init(normal: normal, other: other)
+    }
+}
+
+public class MixFontType: MixedResource<FontType> {
+    public override init(normal: FontType, other: FontType) {
+        super.init(normal: normal, other: other)
     }
 }
 

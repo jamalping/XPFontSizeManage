@@ -11,19 +11,47 @@ import XPFontSizeManage
 
 class ViewController: UIViewController {
 
+    var label: UILabel!
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
         
-        let label = UILabel.init(frame: CGRect.init(x: 100, y: 100, width: 100, height: 30))
+        label = UILabel.init(frame: CGRect.init(x: 100, y: 100, width: 100, height: 30))
         label.text = "label"
-        label.fontSize = MixFont.init(normal: UIFont.systemFont(ofSize: 13), night: UIFont.systemFont(ofSize: 20))
+        label.fontSize = AAFont()
         view.addSubview(label)
+        label.isUserInteractionEnabled = true
+        label.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(tap)))
         
+        let label1 = UILabel.init(frame: CGRect.init(x: 100, y: 200, width: 100, height: 30))
+        label1.text = "label"
+        label1.fontSize = AAFont()
+        view.addSubview(label1)
+        
+        
+        view.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(viewTap)))
+    }
+    
+    
+    @objc func tap() {
+        AAFontSizeManager.switchFontSize()
+    }
+    
+    @objc func viewTap() {
+        let navigation = UINavigationController.init(rootViewController: ViewController())
+        self.present(navigation, animated: true, completion: nil)
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        XPFontSizeManage.XPFontSizeManege.switchFontSize()
+        let navigation = UINavigationController.init(rootViewController: ViewController())
+//        self.present(navigation, animated: true, completion: nil)
+//        self.navigationController?.pushViewController(ViewController(), animated: true)
+//        if event?.touches(for: self.view)?.first?.tapCount == 2 {
+//            
+//            
+//        }else {        
+//            XPFontSizeManage.XPFontSizeManege.switchFontSize()
+//        }
     }
 
     override func didReceiveMemoryWarning() {
@@ -31,5 +59,9 @@ class ViewController: UIViewController {
         // Dispose of any resources that can be recreated.
     }
 
+    deinit {
+//        print("释放了吗\(self.label.noti.observer)")
+//        NotificationCenter.default.removeObserver(self.label)
+    }
 }
 
