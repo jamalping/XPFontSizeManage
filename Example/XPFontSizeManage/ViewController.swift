@@ -28,6 +28,7 @@ class ViewController: UIViewController {
         label1.fontSize = AAFont()
         view.addSubview(label1)
         
+        label.xp.fontSize = AAFont()
         
         view.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(viewTap)))
     }

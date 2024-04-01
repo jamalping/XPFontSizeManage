@@ -30,5 +30,23 @@ public extension UILabel {
     }
 }
 
-
+extension XPFontSizeCompatiable where Self : UILabel {
+    var fontSize: MixFont? {
+        get {
+            objc_getAssociatedObject(self, &key.font) as? MixFont
+        }
+        set {
+            font = newValue?.unfold()
+            objc_setAssociatedObject(self, &key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    
+            addObserver(#selector(updateFontSize))
+        }
+    }
+    
+    @objc func updateFontSize() {
+        if let fontSize = fontSize {
+            self.font = fontSize.unfold()
+        }
+    }
+}
 
