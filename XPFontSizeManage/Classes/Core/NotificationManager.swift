@@ -8,8 +8,9 @@
 import Foundation
 
 /// 通知管理类，自动移除通知
+public typealias NotificationCallBack = (Notification) -> Void
 class NotificationManager {
-    var selectorToBoolMap: [Selector: Bool] = [:]
+    var selectorToBoolMap: [String: NotificationCallBack] = [:]
     
     weak var observer: NSObject?
     
@@ -26,7 +27,9 @@ class NotificationManager {
 }
  
 extension NSObject {
-    
+    var mapKey: String {
+        return "\(self)"
+    }
     struct Key {
         static var notificationManageKey = "notificationManageKey"
     }
@@ -48,15 +51,17 @@ extension NSObject {
         }
     }
     
-    func addObserver(_ selector: Selector) {
+    func addObserver(callBack: NotificationCallBack? = nil) {
         /// 已经存在就不加了
-        if let bool = noti.selectorToBoolMap[selector] {
-            if bool {
-                return
-            }
+        if let bool = noti.selectorToBoolMap.compactMap({ (key,value) in
+            return key == self.mapKey
+        }).first, bool {
+            return
         }else {
-            noti.selectorToBoolMap[selector] = true
-            NotificationCenter.default.addObserver(self, selector: selector, name: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+            noti.selectorToBoolMap[self.mapKey] = callBack
+            NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { notification in
+                callBack?(notification)
+            }
         }
     }
 }

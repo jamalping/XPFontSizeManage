@@ -20,7 +20,11 @@ public extension UITextView {
             font = newValue?.unfold()
             objc_setAssociatedObject(self, &key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
-            addObserver(#selector(updateFontSize))
+            addObserver { [weak self] _ in
+                if let fontSize = self?.fontSize {
+                    self?.font = fontSize.unfold()
+                }
+            }
         }
     }
     

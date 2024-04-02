@@ -18,7 +18,7 @@ class ViewController: UIViewController {
         
         label = UILabel.init(frame: CGRect.init(x: 100, y: 100, width: 100, height: 30))
         label.text = "label"
-        label.fontSize = AAFont()
+//        label.fontSize = AAFont()
         view.addSubview(label)
         label.isUserInteractionEnabled = true
         label.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(tap)))
@@ -27,10 +27,17 @@ class ViewController: UIViewController {
         label1.text = "label"
         label1.fontSize = AAFont()
         view.addSubview(label1)
+        /// 第一种方式
+        label.fontSize = MixFont(normal: UIFont.systemFont(ofSize: 23), other: UIFont.systemFont(ofSize: 25))
+        /// 第二种方式
+//        label.xp.fontSize = MixFont(normal: UIFont.systemFont(ofSize: 13), other: UIFont.systemFont(ofSize: 15))
+
+//        label.xp.fontSize = MixFont(normal: UIFont.systemFont(ofSize: 23), other: UIFont.systemFont(ofSize: 25))
+        /// 第三种方式。目前不完善，对象一创建就释放了
+//        label.xp.font.onNext(MixFont(normal: UIFont.systemFont(ofSize: 23), other: UIFont.systemFont(ofSize: 25)))
+
         
-        label.xp.fontSize = AAFont()
-        
-        view.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(viewTap)))
+        view.addGestureRecognizer(UITapGestureRecognizer.init(target: self, action: #selector(tap)))
     }
     
     
@@ -44,7 +51,8 @@ class ViewController: UIViewController {
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let navigation = UINavigationController.init(rootViewController: ViewController())
+//        let navigation = UINavigationController.init(rootViewController: ViewController())
+        
 //        self.present(navigation, animated: true, completion: nil)
 //        self.navigationController?.pushViewController(ViewController(), animated: true)
 //        if event?.touches(for: self.view)?.first?.tapCount == 2 {
