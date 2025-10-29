@@ -23,12 +23,11 @@ public class MixedResource<T> {
     }
 }
 
-/// 暂时没用
-//public class MixColor: MixedResource<UIColor> {
-//    public override init(normal: UIColor, other: UIColor) {
-//        super.init(normal: normal, other: other)
-//    }
-//}
+public class MixColor: MixedResource<UIColor> {
+    public override init(normal: UIColor, other: UIColor) {
+        super.init(normal: normal, other: other)
+    }
+}
 
 public class MixFont: MixedResource<UIFont> {
     public override init(normal: UIFont, other: UIFont) {
@@ -36,16 +35,15 @@ public class MixFont: MixedResource<UIFont> {
     }
 }
 
-//public class MixFontType: MixedResource<FontType> {
-//    public override init(normal: FontType, other: FontType) {
-//        super.init(normal: normal, other: other)
-//    }
-//}
+public class MixFontType: MixedResource<FontSize> {
+    public override init(normal: FontSize, other: FontSize) {
+        super.init(normal: normal, other: other)
+    }
+}
 
-
-public class AAFont: MixFont {
-    public convenience init() {
-        self.init(normal: UIFont.systemFont(ofSize: 13), other: UIFont.systemFont(ofSize: 16))
+public class MixImageEdgeInset: MixedResource<UIEdgeInsets> {
+    public override init(normal: UIEdgeInsets, other: UIEdgeInsets) {
+        super.init(normal: normal, other: other)
     }
 }
 

@@ -7,6 +7,12 @@
 
 import Foundation
 
+/// 字体大小枚举
+public enum FontSize: Int {
+    case normal
+    case large
+}
+
 /// 字体管理类
 open class AAFontSizeManager {
     
@@ -17,10 +23,7 @@ open class AAFontSizeManager {
     
     fileprivate static var currentFontSize: FontSize = FontSize.init(rawValue: UserDefaults.standard.integer(forKey: Key.fontSizeKey)) ?? FontSize.normal
     
-    public enum FontSize: Int {
-        case normal
-        case large
-    }
+    
     
     /// 设置字体类型
     public static var fontSize: FontSize  {
@@ -33,6 +36,16 @@ open class AAFontSizeManager {
             UserDefaults.standard.set(newValue.rawValue, forKey: Key.fontSizeKey)
             NotificationCenter.default.post(name: NSNotification.Name.init(rawValue: Key.fontSizeChangeNotification), object: nil)
         }
+    }
+    
+    /// 是否为普通字体模式
+    public static var isNormalFont: Bool {
+        return currentFontSize == .normal
+    }
+    
+    /// 是否为大号字体模式
+    public static var isLargeFont: Bool {
+        return currentFontSize == .large
     }
     
     /// 切换字体类型

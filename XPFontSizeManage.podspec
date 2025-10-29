@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
   s.name         = "XPFontSizeManage"
-  s.version      = "0.0.7"
+  s.version      = "0.0.8"
   s.summary      = "XPFontSizeManage."
 
   s.description  = <<-DESC
@@ -15,6 +15,8 @@ Pod::Spec.new do |s|
   s.author       = "jamalping"
 
   s.platform     = :ios, '9.0'
+  
+  s.swift_version = '5.0'
 
   #  When using multiple platforms
   # s.ios.deployment_target = '5.0'

@@ -10,7 +10,7 @@ import UIKit
 
 public extension UITextView {
     struct key {
-        static  var font = "font"
+        static var font: Void?
     }
     var fontSize: MixFont? {
         get {
@@ -20,7 +20,7 @@ public extension UITextView {
             font = newValue?.unfold()
             objc_setAssociatedObject(self, &key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
-            addObserver { [weak self] _ in
+            addObserver { [weak self] in
                 if let fontSize = self?.fontSize {
                     self?.font = fontSize.unfold()
                 }

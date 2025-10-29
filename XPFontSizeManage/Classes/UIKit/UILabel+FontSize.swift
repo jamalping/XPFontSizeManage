@@ -19,7 +19,7 @@ public extension UILabel {
             font = newValue?.unfold()
             objc_setAssociatedObject(self, &key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
-            addObserver { [weak self] _ in
+            addObserver { [weak self] in
                 if let fontSize = self?.fontSize {
                     self?.font = fontSize.unfold()
                 }
@@ -43,7 +43,7 @@ extension XPFontSizeWrapper where Base : UILabel {
             base.font = newValue?.unfold()
             objc_setAssociatedObject(self.base, &Base.key.font, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
-            base.addObserver {  [weak base = self.base] _ in
+            base.addObserver {  [weak base = self.base] in
                 if let fontSize = base?.fontSize {
                     base?.font = fontSize.unfold()
                 }
@@ -83,7 +83,7 @@ public final class UIBindingObserver<UIElementType, Value>: NSObject where UIEle
     }
     
     public func onNext(_ event: Value) {
-        self.addObserver { [weak self] _ in
+        self.addObserver { [weak self] in
             
             guard let self = self, let element = self.UIElement else { return }
             
