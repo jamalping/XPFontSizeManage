@@ -8,17 +8,22 @@
 import UIKit
     
 public extension UIView {
-    struct key {
-        static var fontSizeChange = ""
+    struct Key {
+        static var fontSizeChange: Void?
     }
     typealias  FontSizeChangeCallBack = ((FontSize) -> Void)
     
     var fontSizeChangeCallBack: FontSizeChangeCallBack? {
         get {
-            objc_getAssociatedObject(self, &key.fontSizeChange) as? FontSizeChangeCallBack
+            objc_getAssociatedObject(self, &Key.fontSizeChange) as? FontSizeChangeCallBack
         }
         set {
-            objc_setAssociatedObject(self, &key.fontSizeChange, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            if newValue == nil {
+                objc_setAssociatedObject(self, &Key.fontSizeChange, nil, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+                removeFontSizeSelectorObserver()
+                return
+            }
+            objc_setAssociatedObject(self, &Key.fontSizeChange, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
 
             addObserver(#selector(viewUpdateFontSize))
         }

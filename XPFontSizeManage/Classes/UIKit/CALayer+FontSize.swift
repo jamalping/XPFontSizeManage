@@ -8,19 +8,19 @@
 import UIKit
 
 public extension CALayer {
-    struct key {
+    struct Key {
         static var aaCornerRadius: Void?
         static var aaBorderWidth: Void?
         
     }
     var aaCornerRadius: MixedResource<CGFloat>? {
         get {
-            objc_getAssociatedObject(self, &key.aaCornerRadius) as?  MixedResource<CGFloat>
+            objc_getAssociatedObject(self, &Key.aaCornerRadius) as?  MixedResource<CGFloat>
         }
         set {
             cornerRadius = newValue?.unfold() ?? 0.0
             masksToBounds = true
-            objc_setAssociatedObject(self, &key.aaCornerRadius, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            objc_setAssociatedObject(self, &Key.aaCornerRadius, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
             addObserver(#selector(updateCornerRadiu))
         }
@@ -34,12 +34,12 @@ public extension CALayer {
     
     var aaBorderWidth: MixedResource<CGFloat>? {
         get {
-            objc_getAssociatedObject(self, &key.aaBorderWidth) as?  MixedResource<CGFloat>
+            objc_getAssociatedObject(self, &Key.aaBorderWidth) as?  MixedResource<CGFloat>
         }
         set {
             borderWidth = newValue?.unfold() ?? 0.0
             
-            objc_setAssociatedObject(self, &key.aaBorderWidth, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            objc_setAssociatedObject(self, &Key.aaBorderWidth, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
             addObserver(#selector(updateBorderWidth))
         }

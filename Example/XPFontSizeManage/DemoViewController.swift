@@ -11,7 +11,8 @@ class DemoViewController: UIViewController {
     private let demos: [(title: String, vc: UIViewController.Type)] = [
         ("UILabel / UITextView / UITextField 字体切换", LabelFontDemoViewController.self),
         ("UIButton 字体/颜色/图片Insets 切换", ButtonDemoViewController.self),
-        ("UIView 回调 & CALayer 圆角/边框 切换", ViewLayerDemoViewController.self)
+        ("UIView 回调 & CALayer 圆角/边框 切换", ViewLayerDemoViewController.self),
+        ("移除监听测试", RemoveObserverDemoViewController.self)
     ]
     
     override func viewDidLoad() {

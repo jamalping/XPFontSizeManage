@@ -6,7 +6,7 @@ import UIKit
 import XPFontSizeManage
 
 class LabelFontDemoViewController: UIViewController {
-    private let label = UILabel()
+    private var label = UILabel()
     private let textField = UITextField()
     private let textView = UITextView()
     
@@ -20,8 +20,11 @@ class LabelFontDemoViewController: UIViewController {
         label.frame = CGRect(x: 20, y: 120, width: view.bounds.width - 40, height: 30)
         label.autoresizingMask = [.flexibleWidth]
         label.text = "UILabel 字体跟随模式变化"
-        label.fontSize = MixFont(normal: .systemFont(ofSize: 15), other: .systemFont(ofSize: 22))
         view.addSubview(label)
+        /// 方式： 1
+//        label.fontSize = MixFont(normal: .systemFont(ofSize: 15), other: .systemFont(ofSize: 22))
+        /// 方式： 2
+        label.xp.fontSize = MixFont(normal: .systemFont(ofSize: 15), other: .systemFont(ofSize: 22))
         
         textField.frame = CGRect(x: 20, y: 170, width: view.bounds.width - 40, height: 36)
         textField.autoresizingMask = [.flexibleWidth]

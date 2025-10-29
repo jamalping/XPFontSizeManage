@@ -14,6 +14,7 @@ class NotificationManager {
     weak var observer: NSObject?
     
     var callback: AAFontCallback?
+    var tokens: [NSObjectProtocol] = []
     
     init(observer: NSObject) {
         self.observer = observer
@@ -24,6 +25,8 @@ class NotificationManager {
             debugPrint("移除观察者")
             NotificationCenter.default.removeObserver(observer)
         }
+        tokens.forEach { NotificationCenter.default.removeObserver($0) }
+        tokens.removeAll()
     }
 }
  
@@ -69,8 +72,28 @@ extension NSObject {
             return
         }
         noti.callback = callBack
-        NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { notification in
-            self.noti.callback?()
+        let token = NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { [weak self] _ in
+            self?.noti.callback?()
         }
+        noti.tokens.append(token)
+    }
+    
+    /// 移除“选择器方式”的字体大小监听（当前对象）
+    func removeFontSizeSelectorObserver() {
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+        noti.selectorToBoolMap.removeAll()
+    }
+    
+    /// 移除“闭包方式”的字体大小监听（当前对象）
+    func removeFontSizeCallbackObserver() {
+        noti.tokens.forEach { NotificationCenter.default.removeObserver($0) }
+        noti.tokens.removeAll()
+        noti.callback = nil
+    }
+    
+    /// 一次性移除当前对象所有字体大小监听
+    func removeAllFontSizeObservers() {
+        removeFontSizeSelectorObserver()
+        removeFontSizeCallbackObserver()
     }
 }

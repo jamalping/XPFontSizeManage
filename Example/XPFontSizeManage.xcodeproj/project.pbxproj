@@ -10,6 +10,7 @@
 		006010FD2EB2031700397B89 /* LabelFontDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006010FA2EB2031700397B89 /* LabelFontDemoViewController.swift */; };
 		006010FE2EB2031700397B89 /* ButtonDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006010F92EB2031700397B89 /* ButtonDemoViewController.swift */; };
 		006010FF2EB2031700397B89 /* ViewLayerDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006010FB2EB2031700397B89 /* ViewLayerDemoViewController.swift */; };
+		006011012EB20C5A00397B89 /* RemoveObserverDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006011002EB20C5A00397B89 /* RemoveObserverDemoViewController.swift */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* DemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* DemoViewController.swift */; };
 		607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 607FACD91AFB9204008FA782 /* Main.storyboard */; };
@@ -33,6 +34,7 @@
 		006010F92EB2031700397B89 /* ButtonDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonDemoViewController.swift; sourceTree = "<group>"; };
 		006010FA2EB2031700397B89 /* LabelFontDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelFontDemoViewController.swift; sourceTree = "<group>"; };
 		006010FB2EB2031700397B89 /* ViewLayerDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewLayerDemoViewController.swift; sourceTree = "<group>"; };
+		006011002EB20C5A00397B89 /* RemoveObserverDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveObserverDemoViewController.swift; sourceTree = "<group>"; };
 		486F1DE3FC61CF7B8A81182A /* Pods-XPFontSizeManage_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Example.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example.release.xcconfig"; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* XPFontSizeManage_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XPFontSizeManage_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -73,6 +75,7 @@
 		006010FC2EB2031700397B89 /* Demo */ = {
 			isa = PBXGroup;
 			children = (
+				006011002EB20C5A00397B89 /* RemoveObserverDemoViewController.swift */,
 				006010F92EB2031700397B89 /* ButtonDemoViewController.swift */,
 				006010FA2EB2031700397B89 /* LabelFontDemoViewController.swift */,
 				006010FB2EB2031700397B89 /* ViewLayerDemoViewController.swift */,
@@ -318,6 +321,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				607FACD81AFB9204008FA782 /* DemoViewController.swift in Sources */,
+				006011012EB20C5A00397B89 /* RemoveObserverDemoViewController.swift in Sources */,
 				006010FD2EB2031700397B89 /* LabelFontDemoViewController.swift in Sources */,
 				006010FE2EB2031700397B89 /* ButtonDemoViewController.swift in Sources */,
 				006010FF2EB2031700397B89 /* ViewLayerDemoViewController.swift in Sources */,
