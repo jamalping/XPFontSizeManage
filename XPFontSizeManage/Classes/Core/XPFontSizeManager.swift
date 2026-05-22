@@ -1,6 +1,6 @@
 //
-//  AAFontSizeManager.swift
-//  AAFontSizeManager
+//  XPFontSizeManager.swift
+//  XPFontSizeManager
 //
 //  Created by jamalping on 2022/9/13.
 //
@@ -14,7 +14,7 @@ public enum FontSize: Int {
 }
 
 /// 字体管理类
-open class AAFontSizeManager {
+open class XPFontSizeManager {
     
     struct Key {
         static let fontSizeKey = "FontSizeKey"

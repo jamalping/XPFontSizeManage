@@ -44,7 +44,7 @@ class LabelFontDemoViewController: UIViewController {
     }
     
     @objc private func toggle() {
-        AAFontSizeManager.switchFontSize()
+        XPFontSizeManager.switchFontSize()
     }
 }
 

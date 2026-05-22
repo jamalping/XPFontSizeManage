@@ -1,6 +1,6 @@
 //
 //  NSObject+FontType.swift
-//  AAFontSize
+//  XPFontSize
 //
 //  Created by lixiaoping on 2022/9/28.
 //

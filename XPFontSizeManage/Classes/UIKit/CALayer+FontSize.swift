@@ -2,7 +2,7 @@
 //  CALayer+FontSize.swift
 //  XPFontSizeManage
 //
-//  Referenced from AAFontSize implementation
+//  Referenced from XPFontSize implementation
 //
 
 import UIKit

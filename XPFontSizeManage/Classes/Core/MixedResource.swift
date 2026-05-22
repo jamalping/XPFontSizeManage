@@ -16,7 +16,7 @@ public class MixedResource<T> {
     }
 
     public func unfold() -> T {
-        switch AAFontSizeManager.fontSize {
+        switch XPFontSizeManager.fontSize {
         case .normal: return normalResource
         case .large:  return otherResource
         }

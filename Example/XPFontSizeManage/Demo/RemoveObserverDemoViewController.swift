@@ -25,7 +25,7 @@ class RemoveObserverDemoViewController: UIViewController {
         infoLabel.frame = CGRect(x: 16, y: 120, width: view.bounds.width - 32, height: 24)
         infoLabel.autoresizingMask = [.flexibleWidth]
         infoLabel.textAlignment = .center
-        infoLabel.text = "当前模式：" + (AAFontSizeManager.isLargeFont ? "大号" : "普通")
+        infoLabel.text = "当前模式：" + (XPFontSizeManager.isLargeFont ? "大号" : "普通")
         view.addSubview(infoLabel)
         
         targetLabel.frame = CGRect(x: 16, y: 160, width: view.bounds.width - 32, height: 40)
@@ -71,7 +71,7 @@ class RemoveObserverDemoViewController: UIViewController {
     }
     
     @objc private func toggleSize() {
-        AAFontSizeManager.switchFontSize()
+        XPFontSizeManager.switchFontSize()
     }
 }
 

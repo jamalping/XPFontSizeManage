@@ -61,7 +61,7 @@ extension NSObject {
             }
         }else {
             noti.selectorToBoolMap[selector] = true
-            NotificationCenter.default.addObserver(self, selector: selector, name: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+            NotificationCenter.default.addObserver(self, selector: selector, name: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil)
         }
     }
     
@@ -72,7 +72,7 @@ extension NSObject {
             return
         }
         noti.callback = callBack
-        let token = NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { [weak self] _ in
+        let token = NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { [weak self] _ in
             self?.noti.callback?()
         }
         noti.tokens.append(token)
@@ -80,7 +80,7 @@ extension NSObject {
     
     /// 移除“选择器方式”的字体大小监听（当前对象）
     func removeFontSizeSelectorObserver() {
-        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.init(rawValue: AAFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil)
         noti.selectorToBoolMap.removeAll()
     }
     

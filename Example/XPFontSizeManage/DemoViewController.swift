@@ -41,8 +41,8 @@ class DemoViewController: UIViewController {
 //    }
     
 //    @objc private func toggleSize() {
-//        AAFontSizeManager.switchFontSize()
-//        let msg = AAFontSizeManager.isLargeFont ? "大号" : "普通"
+//        XPFontSizeManager.switchFontSize()
+//        let msg = XPFontSizeManager.isLargeFont ? "大号" : "普通"
 //        print("[Demo] 已切换到: \(msg)")
 //        self.tableView.reloadData()
 //    }

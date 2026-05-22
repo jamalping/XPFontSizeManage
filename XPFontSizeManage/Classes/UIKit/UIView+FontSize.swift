@@ -2,7 +2,7 @@
 //  UIView+FontSize.swift
 //  XPFontSizeManage
 //
-//  Referenced from AAFontSize implementation
+//  Referenced from XPFontSize implementation
 //
 
 import UIKit
@@ -30,7 +30,7 @@ public extension UIView {
     }
     
     @objc func viewUpdateFontSize() {
-        self.fontSizeChangeCallBack?(AAFontSizeManager.fontSize)
+        self.fontSizeChangeCallBack?(XPFontSizeManager.fontSize)
     }
 }
 
