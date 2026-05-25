@@ -8,62 +8,70 @@ import XPFontSizeManage
 
 class DemoViewController: UIViewController {
     private let tableView = UITableView(frame: .zero, style: .plain)
-    private let demos: [(title: String, vc: UIViewController.Type)] = [
-        ("UILabel / UITextView / UITextField 字体切换", LabelFontDemoViewController.self),
-        ("UIButton 字体/颜色/图片Insets 切换", ButtonDemoViewController.self),
-        ("UIView 回调 & CALayer 圆角/边框 切换", ViewLayerDemoViewController.self),
-        ("移除监听测试", RemoveObserverDemoViewController.self)
+    private let demos: [(title: String, subtitle: String, vc: UIViewController.Type)] = [
+        ("UILabel / UITextView / UITextField", "fontSize · xp.fontSize · XPFont", LabelFontDemoViewController.self),
+        ("UIButton", "分状态字体 / 颜色 / imageEdgeInsets", ButtonDemoViewController.self),
+        ("UIView & CALayer", "回调 · 圆角 · 边框", ViewLayerDemoViewController.self),
+        ("移除监听", "动态绑定与 fontSize = nil", RemoveObserverDemoViewController.self)
     ]
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "XPFontSizeManage Demo"
-        if #available(iOS 13.0, *) {
-            view.backgroundColor = .systemBackground
-        } else {
-            view.backgroundColor = .white
-        }
+        title = "XPFontSizeManage"
+        DemoHelpers.applyDemoBackground(to: view)
         setupTableView()
-        setupToggleItem()
+        DemoHelpers.addToggleButton(to: self, action: #selector(toggleSize))
+        updateModeDisplay()
     }
-    
+
     private func setupTableView() {
         tableView.frame = view.bounds
         tableView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         view.addSubview(tableView)
     }
-    
-    private func setupToggleItem() {
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "切换字号", style: .plain, target: self, action: #selector(toggleSize))
+
+    private func updateModeDisplay() {
+        navigationItem.prompt = "当前模式：\(DemoHelpers.currentModeText)"
+        tableView.reloadData()
     }
-    
+
     @objc private func toggleSize() {
         XPFontSizeManager.switchFontSize()
-        tableView.reloadData()
+        updateModeDisplay()
     }
 }
 
 extension DemoViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return demos.count
+        demos.count
     }
-    
+
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        "列表文字随模式放大（已绑定 MixFont）"
+    }
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
-        cell.textLabel?.text = demos[indexPath.row].title
+        let cell = tableView.dequeueReusableCell(withIdentifier: "cell")
+            ?? UITableViewCell(style: .subtitle, reuseIdentifier: "cell")
+        let item = demos[indexPath.row]
+        cell.textLabel?.text = item.title
+        cell.detailTextLabel?.text = item.subtitle
         cell.accessoryType = .disclosureIndicator
+        cell.textLabel?.fontSize = DemoHelpers.listCellFont()
+        cell.detailTextLabel?.fontSize = MixFont(
+            normal: .systemFont(ofSize: 12),
+            other: .systemFont(ofSize: 15)
+        )
         return cell
     }
-    
+
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        let vcType = demos[indexPath.row].vc
-        let vc = vcType.init()
-        vc.title = demos[indexPath.row].title
+        let item = demos[indexPath.row]
+        let vc = item.vc.init()
+        vc.title = item.title
         navigationController?.pushViewController(vc, animated: true)
     }
 }
-

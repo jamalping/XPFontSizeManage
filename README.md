@@ -6,7 +6,9 @@
 [![Swift](https://img.shields.io/badge/Swift-5.0-orange.svg)](https://swift.org)
 [![CI](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml/badge.svg)](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml)（GitHub 镜像仓库启用；主仓库见 [Gitee](https://gitee.com/jamalping/XPFontSizeManage)）
 
-**XPFontSizeManage** 是一个轻量级 iOS UIKit 库，用于在 App 内统一管理「普通 / 大号」两套 UI 配置（字体、颜色、圆角、边距等），并在切换模式时自动刷新已绑定的控件。
+**XPFontSizeManage** 是一个轻量级 iOS UIKit 库，用于在 App 内统一管理「普通 / 大号」两套 UI 配置，并在切换模式时自动刷新已绑定的控件。
+
+以**字号切换**为主场景，同时可选支持颜色、边距、圆角等配套属性（适老化 / 关怀模式常见需求）。
 
 适用于适老化、无障碍、设置页「字体大小」等场景。
 
@@ -141,27 +143,179 @@ view.layer.xpBorderWidth = MixedResource(normal: 2, other: 6)
 
 ---
 
-## 架构概览
+## 架构设计
+
+### 设计目标
+
+| 目标 | 实现方式 |
+|------|----------|
+| 单一数据源 | `XPFontSizeManager` 持有全局档位，写入 `UserDefaults` |
+| 声明式配置 | `MixedResource<T>` 描述 normal / large 两套资源，避免业务层散落 `if/else` |
+| 自动刷新 | 模式变更 → `NotificationCenter` 广播 → 已绑定控件写回 UI 属性 |
+| 低侵入接入 | UIKit `Extension` + Runtime 关联对象，无需子类化控件 |
+| 可解除绑定 | `fontSize = nil` 或 `removeAllFontSizeObservers()` 移除监听 |
+
+### 仓库与模块结构
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│  XPFontSizeManager（全局模式 + UserDefaults + 通知）      │
-└──────────────────────────┬──────────────────────────────┘
-                           │ FontSizeChangeNotification
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│  MixedResource<T>（normal / other → unfold()）           │
-│  MixFont · MixColor · MixImageEdgeInset · …              │
-└──────────────────────────┬──────────────────────────────┘
-                           │ Extension 写回真实 UI 属性
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│  UILabel / UITextField / UIButton / UIView / CALayer …   │
-└─────────────────────────────────────────────────────────┘
+XPFontSizeManage/
+├── XPFontSizeManage.podspec          # CocoaPods 发布配置
+├── XPFontSizeManage/Classes/
+│   ├── XPFontSize.swift              # xp 命名空间、XPFont 便捷构造
+│   ├── Core/                         # 与 UIKit 无关的核心层
+│   │   ├── XPFontSizeManager.swift   # 全局档位、持久化、通知
+│   │   ├── MixedResource.swift       # 双态资源泛型与类型别名
+│   │   └── NotificationManager.swift # 观察者生命周期（内部）
+│   └── UIKit/                        # 控件扩展适配层
+│       ├── UILabel+FontSize.swift
+│       ├── UITextField+FontSize.swift
+│       ├── UITextView+FontSize.swift
+│       ├── UIButton+FontSize.swift
+│       ├── UIView+FontSize.swift
+│       └── CALayer+FontSize.swift
+└── Example/                          # 演示 App + 单元测试
 ```
 
-- **Core**：`XPFontSizeManager`、`MixedResource`、`NotificationManager`
-- **UIKit**：各控件的 Extension，通过关联对象保存 `MixFont` 并注册监听
+CocoaPods 通过 `s.source_files = "XPFontSizeManage/Classes/**/*"` 将上述源码一并打入 Framework。
+
+### 分层架构
+
+```mermaid
+flowchart TB
+    subgraph App["宿主 App"]
+        Settings["设置页 / 开关"]
+        UI["UILabel · UIButton · UIView · CALayer …"]
+    end
+
+    subgraph Core["Core 层"]
+        Mgr["XPFontSizeManager<br/>FontSize · UserDefaults"]
+        Mix["MixedResource&lt;T&gt;<br/>MixFont · MixColor · …"]
+        NM["NotificationManager<br/>（NSObject 扩展，内部）"]
+    end
+
+    subgraph UIKitExt["UIKit Extension 层"]
+        Assoc["关联对象存储 Mix* 配置"]
+        Obs["注册字号变更监听"]
+        Apply["unfold() 写回 font / color / inset …"]
+    end
+
+    Settings -->|"fontSize = .large"| Mgr
+    Mgr -->|"post fontSizeDidChangeNotification"| Obs
+    UI --> Assoc
+    Assoc --> Obs
+    Obs --> Mix
+    Mix --> Apply
+    Apply --> UI
+    NM -.-> Obs
+```
+
+| 层级 | 职责 | 对外可见 |
+|------|------|----------|
+| **Core** | 模式状态机、双态资源模型、通知与观察者管理 | `XPFontSizeManager`、`MixedResource` 系列 |
+| **XPFontSize.swift** | 链式 `xp` API、`XPFont` / `XPBoldFont` 语法糖 | `XPFontSizeCompatiable`、`xp` |
+| **UIKit** | 把配置挂到具体控件，监听后刷新真实属性 | 各控件 `fontSize`、`xpControl*` 等 |
+
+Core 层不依赖具体控件类型；UIKit 层依赖 Core，单向向下。
+
+### 核心组件说明
+
+#### 1. `XPFontSizeManager` — 全局状态中心
+
+- 枚举 `FontSize`：`.normal` / `.large`（两档，非连续缩放）。
+- `fontSize` 赋值时：若档位未变则**不重复发通知**；否则更新内存 → 写 `UserDefaults` → 发送 `fontSizeDidChangeNotification`。
+- 提供 `switchFontSize()`、`isNormalFont`、`isLargeFont` 等便捷 API。
+
+#### 2. `MixedResource<T>` — 双态资源模型
+
+```swift
+// 伪代码：根据当前全局档位解析实际值
+func unfold() -> T {
+    switch XPFontSizeManager.fontSize {
+    case .normal: return normalResource
+    case .large:  return otherResource
+    }
+}
+```
+
+常见类型别名：
+
+| 类型 | 泛型参数 | 典型用途 |
+|------|----------|----------|
+| `MixFont` | `UIFont` | 文本字号 |
+| `MixColor` | `UIColor` | 按钮标题色、对比度 |
+| `MixImageEdgeInset` | `UIEdgeInsets` | 大图标按钮边距 |
+| `MixedResource<CGFloat>` | `CGFloat` | 圆角、边框宽度 |
+| `XPFont` / `XPBoldFont` | — | 基于差值或预设的快速构造 |
+
+#### 3. `NotificationManager` — 监听生命周期（内部）
+
+挂在任意 `NSObject`（含 `UILabel`、`UIButton`、`CALayer` 等）上，通过关联对象持有：
+
+- **闭包监听**：`UILabel.fontSize` setter 使用，token 存入 `tokens`，`deinit` 时移除。
+- **Selector 监听**：`UIButton`、`UIView`、`CALayer` 使用 `#selector` 更新方法。
+- **去重**：同一对象重复设置属性不会重复注册同类型监听。
+- **销毁**：仅移除本库的 `fontSizeDidChangeNotification`，不影响业务其他通知。
+
+业务代码一般无需直接使用该类。
+
+### UIKit 接入模式
+
+控件扩展在**设置双态属性时**完成三件事：
+
+1. `unfold()` 立即应用到 UI（如 `label.font`）。
+2. 用关联对象保存 `MixFont` / `MixColor` 等配置供后续刷新。
+3. 注册字号变更监听，在回调里再次 `unfold()` 写回。
+
+```mermaid
+sequenceDiagram
+    participant User as 用户 / 设置页
+    participant Mgr as XPFontSizeManager
+    participant NC as NotificationCenter
+    participant Label as UILabel
+
+    Label->>Label: fontSize = MixFont(...)
+    Note over Label: 立即 unfold + 注册闭包监听
+
+    User->>Mgr: switchFontSize()
+    Mgr->>Mgr: UserDefaults 持久化
+    Mgr->>NC: fontSizeDidChangeNotification
+    NC->>Label: 回调触发
+    Label->>Label: font = fontSize.unfold()
+```
+
+| 控件 | 监听方式 | 存储内容 | 刷新目标 |
+|------|----------|----------|----------|
+| `UILabel` / `UITextField` / `UITextView` | 闭包 | `MixFont` | `font` |
+| `UIButton` | Selector | `MixFont` / `MixColor` / `MixImageEdgeInset` | `titleLabel`、 `imageEdgeInsets` |
+| `UIView` | Selector | `fontSizeChangeCallBack` | 业务自定义 |
+| `CALayer` | Selector | `MixedResource<CGFloat>` | `cornerRadius`、`borderWidth` |
+
+`UILabel` 另提供 `xp.fontSize` 命名空间（`XPFontSizeWrapper`），与直接设置 `fontSize` 等价。
+
+### 数据流小结
+
+```
+配置阶段：控件.xxx = Mix* / MixedResource
+    → 关联对象保存 + 首次 unfold 写 UI + 注册监听
+
+运行阶段：XPFontSizeManager.fontSize 变更
+    → NotificationCenter 广播
+    → 各控件监听回调
+    → 读取关联对象中的 Mix*
+    → unfold() 写回 UIKit 属性
+
+卸载阶段：fontSize = nil 或 removeAllFontSizeObservers()
+    → 移除监听 + 清除关联对象
+```
+
+### 与 Example / 测试的关系
+
+| 目录 | 作用 |
+|------|------|
+| `Example/XPFontSizeManage/Demo/` | 分场景演示文本、按钮、Layer、移除监听 |
+| `Example/Tests/` | 覆盖 `XPFontSizeManager`、`MixFont.unfold()`、`UILabel` 联动 |
+
+Example 仅用于集成验证，不打进 Pod 产物。
 
 ---
 
@@ -231,10 +385,11 @@ Example 中的 **「移除监听测试」** 页面演示了上述行为。
 
 | Demo | 说明 |
 |------|------|
-| Label / TextField / TextView | 文本控件 `fontSize` 与 `xp` API |
-| UIButton | 分状态字体、颜色、`imageEdgeInsets` |
-| UIView & CALayer | 回调 + 圆角/边框双态 |
-| 移除监听 | `fontSize = nil` 与模式切换 |
+| 首页列表 | 展示当前模式；列表 cell 绑定 `MixFont` 随模式放大 |
+| Label / TextField / TextView | `fontSize`、`xp.fontSize`、`XPFont` 三种写法对比 |
+| UIButton | 分状态字体、颜色、`imageEdgeInsets`（颜色为同色系微调） |
+| UIView & CALayer | 回调 + 圆角/边框；进入页即显示当前模式 |
+| 移除监听 | 动态绑定 / `fontSize = nil` / 切换字号 |
 
 运行步骤见 [安装 → 本地开发](#本地开发--调试-example)。
 

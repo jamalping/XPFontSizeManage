@@ -6,45 +6,67 @@ import UIKit
 import XPFontSizeManage
 
 class ViewLayerDemoViewController: UIViewController {
+    private let statusLabel = UILabel()
     private let demoView = UIView()
     private let infoLabel = UILabel()
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor.white
+        DemoHelpers.applyDemoBackground(to: view)
         layoutUI()
+        DemoHelpers.addToggleButton(to: self, action: #selector(toggle))
+        applyCurrentModeAppearance()
     }
-    
+
     private func layoutUI() {
-        demoView.frame = CGRect(x: 40, y: 140, width: view.bounds.width - 80, height: 80)
-        demoView.autoresizingMask = [.flexibleWidth]
-        demoView.backgroundColor = .systemGreen
-        view.addSubview(demoView)
-        
-        // UIView 回调
-        demoView.fontSizeChangeCallBack = { [weak self] size in
-            guard let self = self else { return }
-            self.infoLabel.text = "模式：" + (size == .large ? "大号" : "普通")
-            self.demoView.alpha = (size == .large ? 1.0 : 0.7)
+        let width = view.bounds.width - 80
+
+        statusLabel.frame = CGRect(x: 40, y: 100, width: width, height: 32)
+        statusLabel.autoresizingMask = [.flexibleWidth]
+        statusLabel.font = .systemFont(ofSize: 14)
+        statusLabel.textAlignment = .center
+        if #available(iOS 13.0, *) {
+            statusLabel.textColor = .secondaryLabel
+        } else {
+            statusLabel.textColor = .darkGray
         }
-        
-        // CALayer 多模式圆角/边框
+        view.addSubview(statusLabel)
+
+        demoView.frame = CGRect(x: 40, y: 148, width: width, height: 88)
+        demoView.autoresizingMask = [.flexibleWidth]
+        if #available(iOS 13.0, *) {
+            demoView.backgroundColor = .systemGreen
+        } else {
+            demoView.backgroundColor = UIColor(red: 0.2, green: 0.78, blue: 0.35, alpha: 1)
+        }
+        view.addSubview(demoView)
+
+        demoView.fontSizeChangeCallBack = { [weak self] _ in
+            self?.applyCurrentModeAppearance()
+        }
+
         demoView.layer.borderColor = UIColor.orange.cgColor
         demoView.layer.xpCornerRadius = MixedResource(normal: 8, other: 20)
         demoView.layer.xpBorderWidth = MixedResource(normal: 2, other: 6)
-        
-        infoLabel.frame = CGRect(x: 40, y: 240, width: view.bounds.width - 80, height: 24)
+
+        infoLabel.frame = CGRect(x: 40, y: 252, width: width, height: 44)
         infoLabel.autoresizingMask = [.flexibleWidth]
         infoLabel.textAlignment = .center
+        infoLabel.numberOfLines = 0
         infoLabel.textColor = .white
+        infoLabel.font = .systemFont(ofSize: 14)
         view.addSubview(infoLabel)
-        
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "切换字号", style: .plain, target: self, action: #selector(toggle))
     }
-    
+
+    private func applyCurrentModeAppearance() {
+        let isLarge = XPFontSizeManager.isLargeFont
+        statusLabel.text = "当前模式：\(DemoHelpers.currentModeText)"
+        infoLabel.text = "UIView 回调\n透明度：\(isLarge ? "1.0（大号）" : "0.7（普通）")"
+        demoView.alpha = isLarge ? 1.0 : 0.7
+    }
+
     @objc private func toggle() {
         XPFontSizeManager.switchFontSize()
+        applyCurrentModeAppearance()
     }
 }
-
-
