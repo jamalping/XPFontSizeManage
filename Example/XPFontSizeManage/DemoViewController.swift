@@ -21,10 +21,10 @@ class DemoViewController: UIViewController {
         if #available(iOS 13.0, *) {
             view.backgroundColor = .systemBackground
         } else {
-            // Fallback on earlier versions
+            view.backgroundColor = .white
         }
         setupTableView()
-//        setupToggleItem()
+        setupToggleItem()
     }
     
     private func setupTableView() {
@@ -36,16 +36,14 @@ class DemoViewController: UIViewController {
         view.addSubview(tableView)
     }
     
-//    private func setupToggleItem() {
-//        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "切换字号", style: .plain, target: self, action: #selector(toggleSize))
-//    }
+    private func setupToggleItem() {
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "切换字号", style: .plain, target: self, action: #selector(toggleSize))
+    }
     
-//    @objc private func toggleSize() {
-//        XPFontSizeManager.switchFontSize()
-//        let msg = XPFontSizeManager.isLargeFont ? "大号" : "普通"
-//        print("[Demo] 已切换到: \(msg)")
-//        self.tableView.reloadData()
-//    }
+    @objc private func toggleSize() {
+        XPFontSizeManager.switchFontSize()
+        tableView.reloadData()
+    }
 }
 
 extension DemoViewController: UITableViewDataSource, UITableViewDelegate {

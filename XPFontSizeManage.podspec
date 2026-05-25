@@ -2,49 +2,26 @@ Pod::Spec.new do |s|
 
   s.name         = "XPFontSizeManage"
   s.version      = "0.0.10"
-  s.summary      = "XPFontSizeManage."
+  s.summary      = "UIKit library for normal/large font mode with automatic UI refresh."
 
   s.description  = <<-DESC
-                    this is XPFontSizeManage
-                   DESC
+    XPFontSizeManage helps iOS apps switch between normal and large UI configurations
+    (fonts, colors, corner radius, insets) with UserDefaults persistence and
+    NotificationCenter-driven updates across UILabel, UIButton, UIView, CALayer, and more.
+  DESC
 
-  s.homepage     = "https://gitee.com/jamalping/XPFontSizeManage"
+  s.homepage     = "https://github.com/jamalping/XPFontSizeManage"
+  s.documentation_url = "https://github.com/jamalping/XPFontSizeManage#readme"
 
   s.license      = { :type => "MIT", :file => "FILE_LICENSE" }
 
-  s.author       = "jamalping"
+  s.author       = { "jamalping" => "420436097@qq.com" }
 
-  s.platform     = :ios, '9.0'
-  
-  s.swift_version = '5.0'
+  s.platform     = :ios, "9.0"
+  s.swift_version = "5.0"
 
-  #  When using multiple platforms
-  # s.ios.deployment_target = '5.0'
-  # s.osx.deployment_target = '10.7'
-  # s.watchos.deployment_target = '2.0'
-  # s.tvos.deployment_target = '9.0'
-
-  s.source       = { :git => "https://gitee.com/jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
+  s.source       = { :git => "https://github.com/jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
 
   s.source_files = "XPFontSizeManage/Classes/**/*"
-
-  #- 推荐这种 -#
-  # s.resource_bundles = {
-  #   "XPFontSizeManage" => ["XPFontSizeManage/Assets/**/*"]
-  # }
-
-  # s.resources  = "XPFontSizeManage/**/*.{storyboard,xib}", "XPFontSizeManage/Assets/*"
-  # s.resources = "Resources/*.png"
-
-  # s.preserve_paths = "FilesToSave", "MoreFilesToSave"
-
-  # s.framework  = "SomeFramework"
-  # s.frameworks = "SomeFramework", "AnotherFramework"
-
-  # s.library   = "iconv"
-  # s.libraries = "iconv", "xml2"
-
-  # s.xcconfig = { "HEADER_SEARCH_PATHS" => "$(SDKROOT)/usr/include/libxml2" }
-  # s.dependency "AFNetworking"
 
 end

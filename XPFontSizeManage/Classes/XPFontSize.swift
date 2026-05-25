@@ -1,6 +1,6 @@
 //
 //  XPFontSize.swift
-//  XPFontSize
+//  XPFontSizeManage
 //
 //  Created by lixiaoping on 2022/9/14.
 //
@@ -34,10 +34,9 @@ extension UITextView: XPFontSizeCompatiable{}
 extension UITextField: XPFontSizeCompatiable{}
 
 // 便捷构造：在原字体基础上按差值放大
-public class AAFont: MixFont {
+public class XPFont: MixFont {
     public convenience init(normal: UIFont = UIFont.systemFont(ofSize: 13), _ delta: CGFloat = 3) {
         let other = UIFont(name: normal.fontName, size: normal.pointSize + delta) ?? normal
         self.init(normal: normal, other: other)
     }
 }
-

@@ -30,8 +30,8 @@ class ViewLayerDemoViewController: UIViewController {
         
         // CALayer 多模式圆角/边框
         demoView.layer.borderColor = UIColor.orange.cgColor
-        demoView.layer.aaCornerRadius = MixedResource(normal: 8, other: 20)
-        demoView.layer.aaBorderWidth = MixedResource(normal: 2, other: 6)
+        demoView.layer.xpCornerRadius = MixedResource(normal: 8, other: 20)
+        demoView.layer.xpBorderWidth = MixedResource(normal: 2, other: 6)
         
         infoLabel.frame = CGRect(x: 40, y: 240, width: view.bounds.width - 80, height: 24)
         infoLabel.autoresizingMask = [.flexibleWidth]

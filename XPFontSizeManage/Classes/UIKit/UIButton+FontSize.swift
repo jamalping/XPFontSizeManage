@@ -7,7 +7,7 @@
 
 import UIKit
 
-public class AAControlFont {
+public class XPControlFont {
     var font: MixFont
     var state: UIControl.State
     public init(font: MixFont, state: UIControl.State) {
@@ -23,12 +23,12 @@ public extension UIButton {
     }
     
     /// 正常状态字体
-    var aaControlNormalFont: MixFont? {
+    var xpControlNormalFont: MixFont? {
         get {
             objc_getAssociatedObject(self, &Key.buttonNormalFont) as? MixFont
         }
         set {
-            if let font = aaControlNormalFont?.unfold() {
+            if let font = xpControlNormalFont?.unfold() {
                 if self.isSelected == false {
                     self.titleLabel?.font = font
                 }
@@ -39,12 +39,12 @@ public extension UIButton {
     }
     
     /// 选中状态字体
-    var aaControlSelectedFont: MixFont? {
+    var xpControlSelectedFont: MixFont? {
         get {
             objc_getAssociatedObject(self, &Key.buttonSelectedFont) as? MixFont
         }
         set {
-            if let font = aaControlSelectedFont?.unfold() {
+            if let font = xpControlSelectedFont?.unfold() {
                 if self.isSelected == true {
                     self.titleLabel?.font = font
                 }
@@ -57,7 +57,7 @@ public extension UIButton {
 
 extension UIButton {
     @objc fileprivate func updateTextNormalFont() {
-        if let font = aaControlNormalFont?.unfold() {
+        if let font = xpControlNormalFont?.unfold() {
             if self.state == .normal {
                 self.titleLabel?.font = font
             }
@@ -65,7 +65,7 @@ extension UIButton {
     }
     
     @objc fileprivate func updateTextSelectedFont() {
-        if let font = aaControlSelectedFont?.unfold() {
+        if let font = xpControlSelectedFont?.unfold() {
             if self.state == .selected {
                 self.titleLabel?.font = font
             }
@@ -79,7 +79,7 @@ public extension UIButton {
     }
     
     /// 不同字体模式下的 imageEdgeInsets
-    var aaControlNormalInset: MixImageEdgeInset? {
+    var xpControlNormalInset: MixImageEdgeInset? {
         get {
             objc_getAssociatedObject(self, &InsetKey.buttonImageEdgeInset) as? MixImageEdgeInset
         }
@@ -93,7 +93,7 @@ public extension UIButton {
 
 extension UIButton {
     @objc fileprivate func updateImageInset() {
-        if let inSet = aaControlNormalInset?.unfold() {
+        if let inSet = xpControlNormalInset?.unfold() {
             self.imageEdgeInsets = inSet
         }
     }
@@ -106,12 +106,12 @@ public extension UIButton {
     }
     
     /// 正常状态标题颜色
-    var aaControlNormalTitleColor: MixColor? {
+    var xpControlNormalTitleColor: MixColor? {
         get {
             objc_getAssociatedObject(self, &TitleColorKey.buttonNormalTitleColorKey) as? MixColor
         }
         set {
-            if let color = aaControlNormalTitleColor?.unfold() {
+            if let color = xpControlNormalTitleColor?.unfold() {
                 if self.isSelected == false {
                     self.titleLabel?.textColor = color
                 }
@@ -122,12 +122,12 @@ public extension UIButton {
     }
     
     /// 选中状态标题颜色
-    var aaControlSelectedTitleColor: MixColor? {
+    var xpControlSelectedTitleColor: MixColor? {
         get {
             objc_getAssociatedObject(self, &TitleColorKey.buttonSelectedTitleColorKey) as? MixColor
         }
         set {
-            if let tColor = aaControlSelectedTitleColor?.unfold() {
+            if let tColor = xpControlSelectedTitleColor?.unfold() {
                 if self.isSelected == true {
                     self.titleLabel?.textColor = tColor
                 }
@@ -140,7 +140,7 @@ public extension UIButton {
 
 extension UIButton {
     @objc fileprivate func updateTextNormalColor() {
-        if let tColor = aaControlNormalTitleColor?.unfold() {
+        if let tColor = xpControlNormalTitleColor?.unfold() {
             if self.state == .normal {
                 self.titleLabel?.textColor = tColor
             }
@@ -148,12 +148,11 @@ extension UIButton {
     }
     
     @objc fileprivate func updateTextSelectedColor() {
-        if let tColor = aaControlSelectedTitleColor?.unfold() {
+        if let tColor = xpControlSelectedTitleColor?.unfold() {
             if self.state == .selected {
                 self.titleLabel?.textColor = tColor
             }
         }
     }
 }
-
 

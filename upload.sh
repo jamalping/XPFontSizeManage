@@ -1,69 +1,62 @@
 #!/bin/bash
+#
+# 发版脚本：更新 podspec 版本 → 提交 → 打 tag → 推送 → 发布到 CocoaPods
+#
+# 环境变量（可选）：
+#   PUBLISH_REMOTE=origin          Git 远程名
+#   PUBLISH_BRANCH=master            Git 分支名
+#   USE_TRUNK=1                      使用 pod trunk push（公有 CocoaPods）
+#   PRIVATE_SPECS_REPO=XPSpecs       私有 Spec 仓库名（USE_TRUNK 未设置时）
+#
+set -euo pipefail
 
-#git操作
-git stash
-git pull origin master --tags
-git stash pop
+PODSPEC="XPFontSizeManage.podspec"
+REMOTE="${PUBLISH_REMOTE:-origin}"
+BRANCH="${PUBLISH_BRANCH:-master}"
+PRIVATE_SPECS_REPO="${PRIVATE_SPECS_REPO:-XPSpecs}"
 
-confirmed="n"
-NewVersionNumber=""
-
-getNewVersion() {
-    read -p "请输入新的版本号: " NewVersionNumber
-
-    if test -z "$NewVersionNumber"; then
-        getNewVersion
-    fi
+read_version() {
+  grep -E 's\.version\s*=' "$PODSPEC" | head -1 | tr -cd '0-9.'
 }
 
-#获取版本号并显示
-VersionString=`grep -E 's.version.*=' XPFontSizeManage.podspec`
-VersionNumberDot=`tr -cd "[0-9.]" <<<"$VersionString"`
-VersionNumber=`sed 's/^.//' <<<"$VersionNumberDot"`
+CURRENT_VERSION="$(read_version)"
+echo "当前版本: ${CURRENT_VERSION}"
 
-
-echo -e "\n${Default}================================================"
-echo -e " Current Version   :  ${Cyan}${VersionNumber}${Default}"
-echo -e "================================================\n"
-
-getInfomation() {
-getNewVersion
-#输出当前版本号
-echo -e "\n${Default}================================================"
-echo -e " New Version IS :  ${Cyan}${NewVersionNumber}${Default}"
-echo -e "================================================\n"
-}
-
-#请求输入新的版本号
-while [ "$confirmed" != "y" -a "$confirmed" != "Y" ]
-do
-if [ "$confirmed" == "n" -o "$confirmed" == "N" ]; then
-getInfomation
+read -r -p "请输入新版本号: " NEW_VERSION
+if [[ -z "${NEW_VERSION}" ]]; then
+  echo "版本号不能为空"
+  exit 1
 fi
-read -p "确定? (y/n):" confirmed
-done
 
-
-LineNumber=`grep -nE 's.version.*=' XPFontSizeManage.podspec | cut -d : -f1`
-sed -i "" "${LineNumber}s/${VersionNumber}/${NewVersionNumber}/g" XPFontSizeManage.podspec
-echo -e "\n${Default}================================================"
-echo -e "current version is ${VersionNumber}, new version is ${NewVersionNumber}"
-echo -e "================================================\n"
-
-git push && podspec push
-git add .
-git commit -am ${NewVersionNumber}
-TAGS=$(git tag -l)
-if [[ $TAGS == *${NewVersionNumber}* ]]
-then
-    #先删除tag
-    git tag -d ${NewVersionNumber}
-    git push origin :refs/tags/${NewVersionNumber}
+read -r -p "确认发布 ${NEW_VERSION}? (y/n): " CONFIRMED
+if [[ "${CONFIRMED}" != "y" && "${CONFIRMED}" != "Y" ]]; then
+  echo "已取消"
+  exit 0
 fi
-git tag ${NewVersionNumber}
-git push origin master --tags
 
-pod repo push XPSpecs XPFontSizeManage.podspec --verbose --allow-warnings --use-libraries
-#pod repo push xyj-xyjpodspec【私库名】 XYJBaseUI.podspec【podspec文件】 --allow-warnings[允许警告]
-#pod repo update Specs && pod repo push Specs XPFontSizeManage.podspec --verbose --allow-warnings --sources='git@git.silvrr.com:iOS/Specs.git,https://github.com/CocoaPods/Specs'
-# cd ~/.cocoapods/repos/Specs && git pull origin master && cd - && pod repo push Specs XPFontSizeManage.podspec --verbose --allow-warnings --use-libraries
+LINE_NUMBER="$(grep -nE 's\.version\s*=' "$PODSPEC" | head -1 | cut -d: -f1)"
+sed -i "" "${LINE_NUMBER}s/${CURRENT_VERSION}/${NEW_VERSION}/g" "$PODSPEC"
+
+echo "已更新 ${PODSPEC}: ${CURRENT_VERSION} → ${NEW_VERSION}"
+
+git add "$PODSPEC"
+git commit -m "Release ${NEW_VERSION}"
+
+if git rev-parse "${NEW_VERSION}" >/dev/null 2>&1; then
+  git tag -d "${NEW_VERSION}" || true
+  git push "${REMOTE}" ":refs/tags/${NEW_VERSION}" || true
+fi
+
+git tag "${NEW_VERSION}"
+git push "${REMOTE}" "${BRANCH}"
+git push "${REMOTE}" "${NEW_VERSION}"
+
+if [[ "${USE_TRUNK:-0}" == "1" ]]; then
+  echo "发布到 CocoaPods Trunk..."
+  pod trunk push "$PODSPEC" --allow-warnings
+else
+  echo "发布到私有 Spec 仓库: ${PRIVATE_SPECS_REPO}"
+  pod repo push "${PRIVATE_SPECS_REPO}" "$PODSPEC" --verbose --allow-warnings --use-libraries
+fi
+
+echo "完成: ${NEW_VERSION}"

@@ -1,7 +1,27 @@
-XPFontSizeManage.xcodeproj/xcuserdata/
-XPFontSizeManage.xcworkspace/
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+*.xcuserstate
+**/xcuserdata/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# CocoaPods
 Pods/
-*.swp
 Podfile.lock
+
+# macOS
 .DS_Store
-XPFontSizeManage.xcodeproj/project.xcworkspace/xcuserdata/
+*.swp
+
+# Swift Package Manager
+.build/

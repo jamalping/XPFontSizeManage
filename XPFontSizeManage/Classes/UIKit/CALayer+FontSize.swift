@@ -9,47 +9,46 @@ import UIKit
 
 public extension CALayer {
     struct Key {
-        static var aaCornerRadius: Void?
-        static var aaBorderWidth: Void?
+        static var xpCornerRadius: Void?
+        static var xpBorderWidth: Void?
         
     }
-    var aaCornerRadius: MixedResource<CGFloat>? {
+    var xpCornerRadius: MixedResource<CGFloat>? {
         get {
-            objc_getAssociatedObject(self, &Key.aaCornerRadius) as?  MixedResource<CGFloat>
+            objc_getAssociatedObject(self, &Key.xpCornerRadius) as?  MixedResource<CGFloat>
         }
         set {
             cornerRadius = newValue?.unfold() ?? 0.0
             masksToBounds = true
-            objc_setAssociatedObject(self, &Key.aaCornerRadius, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            objc_setAssociatedObject(self, &Key.xpCornerRadius, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
             addObserver(#selector(updateCornerRadiu))
         }
     }
     
     @objc func updateCornerRadiu() {
-        if let aCornerRadius = aaCornerRadius {
-            self.cornerRadius = aCornerRadius.unfold()
+        if let mixedCornerRadius = xpCornerRadius {
+            self.cornerRadius = mixedCornerRadius.unfold()
         }
     }
     
-    var aaBorderWidth: MixedResource<CGFloat>? {
+    var xpBorderWidth: MixedResource<CGFloat>? {
         get {
-            objc_getAssociatedObject(self, &Key.aaBorderWidth) as?  MixedResource<CGFloat>
+            objc_getAssociatedObject(self, &Key.xpBorderWidth) as?  MixedResource<CGFloat>
         }
         set {
             borderWidth = newValue?.unfold() ?? 0.0
             
-            objc_setAssociatedObject(self, &Key.aaBorderWidth, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            objc_setAssociatedObject(self, &Key.xpBorderWidth, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
             addObserver(#selector(updateBorderWidth))
         }
     }
     
     @objc func updateBorderWidth() {
-        if let aBorderWidth = aaBorderWidth {
-            self.borderWidth = aBorderWidth.unfold()
+        if let mixedBorderWidth = xpBorderWidth {
+            self.borderWidth = mixedBorderWidth.unfold()
         }
     }
 }
-
 

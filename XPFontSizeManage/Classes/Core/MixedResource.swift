@@ -47,7 +47,7 @@ public class MixImageEdgeInset: MixedResource<UIEdgeInsets> {
     }
 }
 
-public class AABoldFont: MixFont {
+public class XPBoldFont: MixFont {
     public convenience init() {
         self.init(normal: UIFont.boldSystemFont(ofSize: 13), other: UIFont.boldSystemFont(ofSize: 16))
     }

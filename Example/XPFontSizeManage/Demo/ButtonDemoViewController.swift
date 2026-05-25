@@ -27,11 +27,11 @@ class ButtonDemoViewController: UIViewController {
         }
         button.tintColor = .yellow
         
-        button.aaControlNormalFont = MixFont(normal: .systemFont(ofSize: 15), other: .systemFont(ofSize: 22))
-        button.aaControlSelectedFont = MixFont(normal: .boldSystemFont(ofSize: 16), other: .boldSystemFont(ofSize: 24))
-        button.aaControlNormalTitleColor = MixColor(normal: .white, other: .red)
-        button.aaControlSelectedTitleColor = MixColor(normal: .white, other: .purple)
-        button.aaControlNormalInset = MixImageEdgeInset(normal: .zero, other: UIEdgeInsets(top: 0, left: 24, bottom: 0, right: 0))
+        button.xpControlNormalFont = MixFont(normal: .systemFont(ofSize: 15), other: .systemFont(ofSize: 22))
+        button.xpControlSelectedFont = MixFont(normal: .boldSystemFont(ofSize: 16), other: .boldSystemFont(ofSize: 24))
+        button.xpControlNormalTitleColor = MixColor(normal: .white, other: .red)
+        button.xpControlSelectedTitleColor = MixColor(normal: .white, other: .purple)
+        button.xpControlNormalInset = MixImageEdgeInset(normal: .zero, other: UIEdgeInsets(top: 0, left: 24, bottom: 0, right: 0))
         
         button.addTarget(self, action: #selector(tapButton), for: .touchUpInside)
         view.addSubview(button)

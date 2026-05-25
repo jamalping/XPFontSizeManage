@@ -7,13 +7,13 @@
 
 import Foundation
 
-typealias AAFontCallback = (() -> Void)
+typealias XPFontCallback = (() -> Void)
 /// 通知管理类，自动移除通知
 class NotificationManager {
     var selectorToBoolMap: [Selector: Bool] = [:]
     weak var observer: NSObject?
     
-    var callback: AAFontCallback?
+    var callback: XPFontCallback?
     var tokens: [NSObjectProtocol] = []
     
     init(observer: NSObject) {
@@ -65,7 +65,7 @@ extension NSObject {
         }
     }
     
-    func addObserver(callBack: AAFontCallback? = nil) {
+    func addObserver(callBack: XPFontCallback? = nil) {
 
         /// 存在就不加了
         if let _ = noti.callback {

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build-and-lint:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install CocoaPods
+        run: gem install cocoapods
+
+      - name: Pod install
+        working-directory: Example
+        run: pod install
+
+      - name: Build Example
+        run: |
+          xcodebuild build \
+            -workspace Example/XPFontSizeManage.xcworkspace \
+            -scheme XPFontSizeManage-Example \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Lint podspec
+        run: pod lib lint XPFontSizeManage.podspec --allow-warnings
