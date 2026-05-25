@@ -1,22 +1,15 @@
 platform :ios, '9.0'
 use_frameworks!
 
-#source 'https://gitlab.com/aastocks/ios/public/aapodspec.git'
-#source 'https://gitlab.com/aastocks/aapodspec.git'
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 target 'XPFontSizeManage_Example' do
 
   pod 'XPFontSizeManage', :path => '../'
 
-  # pod 'Base', :path => '../'
-  # pod 'Network', '~> 0.1.0'
-
-  # target 'XPFontSizeManage_Tests' do
-  #   inherit! :search_paths
-  #
-  #
-  # end
+  target 'XPFontSizeManage_Tests' do
+    inherit! :search_paths
+  end
 
 end
 

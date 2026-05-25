@@ -4,7 +4,7 @@
 [![Version](https://img.shields.io/cocoapods/v/XPFontSizeManage.svg?style=flat)](https://cocoapods.org/pods/XPFontSizeManage)
 [![License](https://img.shields.io/cocoapods/l/XPFontSizeManage.svg?style=flat)](https://cocoapods.org/pods/XPFontSizeManage)
 [![Swift](https://img.shields.io/badge/Swift-5.0-orange.svg)](https://swift.org)
-[![CI](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml/badge.svg)](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml)
+[![CI](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml/badge.svg)](https://github.com/jamalping/XPFontSizeManage/actions/workflows/ci.yml)（GitHub 镜像仓库启用；主仓库见 [Gitee](https://gitee.com/jamalping/XPFontSizeManage)）
 
 **XPFontSizeManage** 是一个轻量级 iOS UIKit 库，用于在 App 内统一管理「普通 / 大号」两套 UI 配置（字体、颜色、圆角、边距等），并在切换模式时自动刷新已绑定的控件。
 
@@ -53,11 +53,13 @@ pod install
 ### 本地开发 / 调试 Example
 
 ```bash
-git clone https://github.com/jamalping/XPFontSizeManage.git
+git clone https://gitee.com/jamalping/XPFontSizeManage.git
 cd XPFontSizeManage/Example
 pod install
 open XPFontSizeManage.xcworkspace
 ```
+
+也可使用 GitHub 镜像：`git clone https://github.com/jamalping/XPFontSizeManage.git`
 
 ---
 
@@ -191,9 +193,19 @@ view.layer.xpBorderWidth = MixedResource(normal: 2, other: 6)
 | `CALayer` | `xpCornerRadius`、`xpBorderWidth` |
 | `NSObject` | `removeFontSizeSelectorObserver()`、`removeFontSizeCallbackObserver()`、`removeAllFontSizeObservers()` |
 
-### 通知名
+### 通知
 
-内部使用 `XPFontSizeManager.Key.fontSizeChangeNotification`。若需在 App 层统一监听，可观察该通知名（字符串值为 `"FontSizeChangeNotification"`）。
+业务层建议监听：
+
+```swift
+NotificationCenter.default.addObserver(
+    forName: XPFontSizeManager.fontSizeDidChangeNotification,
+    object: nil,
+    queue: .main
+) { _ in
+    // 刷新自定义 UI
+}
+```
 
 ---
 
@@ -236,6 +248,22 @@ Example 中的 **「移除监听测试」** 页面演示了上述行为。
 
 ---
 
+## 从 0.0.x 迁移到 0.1.0
+
+| 0.0.x（旧） | 0.1.0（新） |
+|-------------|-------------|
+| `AAFont` | `XPFont` |
+| `AABoldFont` | `XPBoldFont` |
+| `aaControlNormalFont` | `xpControlNormalFont` |
+| `aaControlSelectedFont` | `xpControlSelectedFont` |
+| `aaControlNormalTitleColor` | `xpControlNormalTitleColor` |
+| `aaControlSelectedTitleColor` | `xpControlSelectedTitleColor` |
+| `aaControlNormalInset` | `xpControlNormalInset` |
+| `aaCornerRadius` | `xpCornerRadius` |
+| `aaBorderWidth` | `xpBorderWidth` |
+
+---
+
 ## 已知限制
 
 - 目前仅支持 **两档**（`normal` / `large`），不支持多级或连续缩放。
@@ -247,7 +275,7 @@ Example 中的 **「移除监听测试」** 页面演示了上述行为。
 - 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 - 版本号以 [XPFontSizeManage.podspec](XPFontSizeManage.podspec) 中 `s.version` 为准。
 - 可使用仓库根目录 [upload.sh](upload.sh) 发版；公有源设置 `USE_TRUNK=1 ./upload.sh`。
-- 发布新版本时请打 **Git tag**（如 `0.0.11`），并与 podspec 版本一致。
+- 发布新版本时请打 **Git tag**（如 `0.1.0`），并与 podspec 版本一致；Gitee / GitHub 镜像需同步 tag。
 - 若提交到 [CocoaPods Trunk](https://guides.cocoapods.org/making/getting-setup.html)，需先执行 `pod trunk register` 与 `pod trunk push`。
 
 ---

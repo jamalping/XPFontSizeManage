@@ -28,10 +28,8 @@ public extension UIButton {
             objc_getAssociatedObject(self, &Key.buttonNormalFont) as? MixFont
         }
         set {
-            if let font = xpControlNormalFont?.unfold() {
-                if self.isSelected == false {
-                    self.titleLabel?.font = font
-                }
+            if let font = newValue?.unfold(), self.isSelected == false {
+                self.titleLabel?.font = font
             }
             objc_setAssociatedObject(self, &Key.buttonNormalFont, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             addObserver(#selector(updateTextNormalFont))
@@ -44,10 +42,8 @@ public extension UIButton {
             objc_getAssociatedObject(self, &Key.buttonSelectedFont) as? MixFont
         }
         set {
-            if let font = xpControlSelectedFont?.unfold() {
-                if self.isSelected == true {
-                    self.titleLabel?.font = font
-                }
+            if let font = newValue?.unfold(), self.isSelected == true {
+                self.titleLabel?.font = font
             }
             objc_setAssociatedObject(self, &Key.buttonSelectedFont, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             addObserver(#selector(updateTextSelectedFont))
@@ -111,10 +107,8 @@ public extension UIButton {
             objc_getAssociatedObject(self, &TitleColorKey.buttonNormalTitleColorKey) as? MixColor
         }
         set {
-            if let color = xpControlNormalTitleColor?.unfold() {
-                if self.isSelected == false {
-                    self.titleLabel?.textColor = color
-                }
+            if let color = newValue?.unfold(), self.isSelected == false {
+                self.titleLabel?.textColor = color
             }
             objc_setAssociatedObject(self, &TitleColorKey.buttonNormalTitleColorKey, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             addObserver(#selector(updateTextNormalColor))
@@ -127,10 +121,8 @@ public extension UIButton {
             objc_getAssociatedObject(self, &TitleColorKey.buttonSelectedTitleColorKey) as? MixColor
         }
         set {
-            if let tColor = xpControlSelectedTitleColor?.unfold() {
-                if self.isSelected == true {
-                    self.titleLabel?.textColor = tColor
-                }
+            if let tColor = newValue?.unfold(), self.isSelected == true {
+                self.titleLabel?.textColor = tColor
             }
             objc_setAssociatedObject(self, &TitleColorKey.buttonSelectedTitleColorKey, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             addObserver(#selector(updateTextSelectedColor))

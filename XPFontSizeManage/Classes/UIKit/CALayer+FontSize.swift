@@ -22,11 +22,11 @@ public extension CALayer {
             masksToBounds = true
             objc_setAssociatedObject(self, &Key.xpCornerRadius, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     
-            addObserver(#selector(updateCornerRadiu))
+            addObserver(#selector(updateCornerRadius))
         }
     }
     
-    @objc func updateCornerRadiu() {
+    @objc func updateCornerRadius() {
         if let mixedCornerRadius = xpCornerRadius {
             self.cornerRadius = mixedCornerRadius.unfold()
         }

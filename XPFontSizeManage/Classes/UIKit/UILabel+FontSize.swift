@@ -60,12 +60,6 @@ extension XPFontSizeWrapper where Base : UILabel {
             }
         }
     }
-        
-//    func updateFontSize() {
-//        if let fontSize = self.base.fontSize {
-//            self.base.font = fontSize.unfold()
-//        }
-//    }
     
     public var font: UIBindingObserver<Base, MixFont> {
         return UIBindingObserver.init(UIElement: base) { label, mixfont in
@@ -85,10 +79,6 @@ public final class UIBindingObserver<UIElementType, Value>: NSObject where UIEle
     public init(UIElement: UIElementType, binding: @escaping (UIElementType, Value) -> Void) {
         self.UIElement = UIElement
         self.binding = binding
-    }
-    
-    deinit {
-        print("\(self) deinit")
     }
     
     public func onNext(_ event: Value) {

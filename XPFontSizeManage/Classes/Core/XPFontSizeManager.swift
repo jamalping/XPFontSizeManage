@@ -16,14 +16,15 @@ public enum FontSize: Int {
 /// 字体管理类
 open class XPFontSizeManager {
     
-    struct Key {
-        static let fontSizeKey = "FontSizeKey"
-        static let fontSizeChangeNotification = "FontSizeChangeNotification"
+    public struct Key {
+        public static let fontSizeKey = "FontSizeKey"
+        public static let fontSizeChangeNotification = "FontSizeChangeNotification"
     }
     
-    fileprivate static var currentFontSize: FontSize = FontSize.init(rawValue: UserDefaults.standard.integer(forKey: Key.fontSizeKey)) ?? FontSize.normal
+    /// 字号模式变更通知（`object` 为 `nil`）
+    public static let fontSizeDidChangeNotification = Notification.Name(rawValue: Key.fontSizeChangeNotification)
     
-    
+    fileprivate static var currentFontSize: FontSize = FontSize(rawValue: UserDefaults.standard.integer(forKey: Key.fontSizeKey)) ?? .normal
     
     /// 设置字体类型
     public static var fontSize: FontSize  {
@@ -31,10 +32,11 @@ open class XPFontSizeManager {
             return currentFontSize
         }
         set {
+            guard newValue != currentFontSize else { return }
             currentFontSize = newValue
-            /// 保存到本地
             UserDefaults.standard.set(newValue.rawValue, forKey: Key.fontSizeKey)
-            NotificationCenter.default.post(name: NSNotification.Name.init(rawValue: Key.fontSizeChangeNotification), object: nil)
+            UserDefaults.standard.synchronize()
+            NotificationCenter.default.post(name: fontSizeDidChangeNotification, object: nil)
         }
     }
     
@@ -50,6 +52,6 @@ open class XPFontSizeManager {
     
     /// 切换字体类型
     public static func switchFontSize() {
-        self.fontSize = currentFontSize == .normal ? .large : .normal
+        fontSize = currentFontSize == .normal ? .large : .normal
     }
 }

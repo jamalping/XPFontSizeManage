@@ -20,13 +20,13 @@ jobs:
         working-directory: Example
         run: pod install
 
-      - name: Build Example
+      - name: Build and test
         run: |
-          xcodebuild build \
+          xcodebuild test \
             -workspace Example/XPFontSizeManage.xcworkspace \
             -scheme XPFontSizeManage-Example \
             -sdk iphonesimulator \
-            -destination "generic/platform=iOS Simulator" \
+            -destination "platform=iOS Simulator,name=iPhone 16" \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Lint podspec

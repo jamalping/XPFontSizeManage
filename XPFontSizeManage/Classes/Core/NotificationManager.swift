@@ -8,6 +8,7 @@
 import Foundation
 
 typealias XPFontCallback = (() -> Void)
+
 /// 通知管理类，自动移除通知
 class NotificationManager {
     var selectorToBoolMap: [Selector: Bool] = [:]
@@ -21,12 +22,15 @@ class NotificationManager {
     }
     
     deinit {
-        if let observer = observer {
-            debugPrint("移除观察者")
-            NotificationCenter.default.removeObserver(observer)
-        }
         tokens.forEach { NotificationCenter.default.removeObserver($0) }
         tokens.removeAll()
+        if let observer = observer {
+            NotificationCenter.default.removeObserver(
+                observer,
+                name: XPFontSizeManager.fontSizeDidChangeNotification,
+                object: nil
+            )
+        }
     }
 }
  
@@ -42,8 +46,7 @@ extension NSObject {
                 objc_getAssociatedObject(self, &Key.notificationManageKey) as? NotificationManager {
                 return manage
             }
-//            return NotificationManage.init(observer: self)
-            let notificationManager = NotificationManager.init(observer: self)
+            let notificationManager = NotificationManager(observer: self)
 
             objc_setAssociatedObject(self, &Key.notificationManageKey, notificationManager, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             return notificationManager
@@ -54,25 +57,28 @@ extension NSObject {
     }
     
     func addObserver(_ selector: Selector) {
-        /// 已经存在就不加了
-        if let bool = noti.selectorToBoolMap[selector] {
-            if bool {
-                return
-            }
-        }else {
-            noti.selectorToBoolMap[selector] = true
-            NotificationCenter.default.addObserver(self, selector: selector, name: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+        if let bool = noti.selectorToBoolMap[selector], bool {
+            return
         }
+        noti.selectorToBoolMap[selector] = true
+        NotificationCenter.default.addObserver(
+            self,
+            selector: selector,
+            name: XPFontSizeManager.fontSizeDidChangeNotification,
+            object: nil
+        )
     }
     
     func addObserver(callBack: XPFontCallback? = nil) {
-
-        /// 存在就不加了
-        if let _ = noti.callback {
+        if noti.callback != nil {
             return
         }
         noti.callback = callBack
-        let token = NotificationCenter.default.addObserver(forName: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil, queue: nil) { [weak self] _ in
+        let token = NotificationCenter.default.addObserver(
+            forName: XPFontSizeManager.fontSizeDidChangeNotification,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
             self?.noti.callback?()
         }
         noti.tokens.append(token)
@@ -80,7 +86,11 @@ extension NSObject {
     
     /// 移除“选择器方式”的字体大小监听（当前对象）
     func removeFontSizeSelectorObserver() {
-        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.init(rawValue: XPFontSizeManager.Key.fontSizeChangeNotification), object: nil)
+        NotificationCenter.default.removeObserver(
+            self,
+            name: XPFontSizeManager.fontSizeDidChangeNotification,
+            object: nil
+        )
         noti.selectorToBoolMap.removeAll()
     }
     
