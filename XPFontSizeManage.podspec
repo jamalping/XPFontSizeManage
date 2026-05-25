@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
   s.name         = "XPFontSizeManage"
-  s.version      = "0.1.0"
+  s.version      = "1.0.0"
   s.summary      = "UIKit library for normal/large font mode with automatic UI refresh."
 
   s.description  = <<-DESC
@@ -10,8 +10,9 @@ Pod::Spec.new do |s|
     NotificationCenter-driven updates across UILabel, UIButton, UIView, CALayer, and more.
   DESC
 
-  s.homepage     = "https://gitee.com/jamalping/XPFontSizeManage"
-  s.documentation_url = "https://gitee.com/jamalping/XPFontSizeManage#readme"
+  s.homepage     = "https://github.com/jamalping/XPFontSizeManage"
+  s.documentation_url = "https://github.com/jamalping/XPFontSizeManage#readme"
+  s.source       = { :git => "https://github.com/jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
 
   s.license      = { :type => "MIT", :file => "FILE_LICENSE" }
 
@@ -19,8 +20,6 @@ Pod::Spec.new do |s|
 
   s.platform     = :ios, "9.0"
   s.swift_version = "5.0"
-
-  s.source       = { :git => "https://gitee.com/jamalping/XPFontSizeManage.git", :tag => s.version.to_s }
 
   s.source_files = "XPFontSizeManage/Classes/**/*"
 
