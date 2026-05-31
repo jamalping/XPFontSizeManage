@@ -143,6 +143,49 @@ view.themeChangeCallback = { contentSize in
 }
 ```
 
+### 4. 自定义全局色板与排版（Snapshot）
+
+在 `didFinishLaunching` 最早注册；传 `nil` 恢复内置默认。
+
+```swift
+// 设计稿导出 [tokenName: UIColor]（或自行解析 JSON/Plist）
+XPThemeSizeManager.registerColorTokensProvider { appearance in
+    let table = DesignColorLoader.tokens(for: appearance)
+    let fallback = appearance == .dark ? XPColorTokens.defaultDark : XPColorTokens.defaultLight
+    // 标准字段映射后，其余 key 自动进 extra
+    return XPColorTokens.fromDesignTokens(table, mapping: .default, fallback: fallback)
+}
+
+// 使用：标准字段 + 设计扩展 token
+let colors = XPThemeSizeManager.shared.currentSnapshot.colors
+view.backgroundColor = colors.background
+cardView.backgroundColor = colors.color(named: "card_bg")
+// 或 colors.extra["card_bg"]
+
+// 设计 key 与代码不一致时，改 mapping 即可：
+let mapping = XPColorTokenMapping(
+    background: "page_bg",
+    textPrimary: "text_primary",
+    textSecondary: "text_secondary",
+    accent: "brand",
+    separator: "divider"
+)
+
+let appScale = XPTypographyScale(
+    body: XPStyleSizePair(normal: 16, large: 20),
+    title: XPStyleSizePair(normal: 18, large: 24),
+    headline: XPStyleSizePair(normal: 20, large: 28),
+    caption: XPStyleSizePair(normal: 12, large: 14)
+)
+XPThemeSizeManager.registerTypographyProvider { size in
+    XPTypography(contentSize: size, scale: appScale)
+}
+```
+
+注册后 `currentSnapshot.colors` / `typography` 使用自定义逻辑；色板或排版变化会触发 `themeSizeDidChangeNotification`。
+
+内置默认：`XPColorTokens.defaultLight` / `defaultDark`，`XPTypographyScale.default`。
+
 ---
 
 ## 架构设计

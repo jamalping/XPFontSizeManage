@@ -10,6 +10,7 @@ class DemoViewController: UIViewController {
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let demos: [(title: String, subtitle: String, vc: UIViewController.Type)] = [
         ("主题与字号设置", "appearance × contentSize · Snapshot", ThemeSettingsDemoViewController.self),
+        ("设计色板 extra", "fromDesignTokens · card_bg / danger", DesignColorTokensDemoViewController.self),
         ("UILabel / UITextView / UITextField", "fontSize · xp.fontSize · XPFont", LabelFontDemoViewController.self),
         ("UIButton", "分状态字体 / 颜色 / imageEdgeInsets", ButtonDemoViewController.self),
         ("UIView & CALayer", "回调 · 圆角 · 边框", ViewLayerDemoViewController.self),

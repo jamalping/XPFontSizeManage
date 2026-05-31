@@ -51,6 +51,21 @@ public final class XPThemeSizeManager {
         appearanceResolveFn = resolver
     }
 
+    public typealias XPColorTokensProvider = (XPAppearance) -> XPColorTokens
+    public typealias XPTypographyProvider = (XPContentSize) -> XPTypography
+
+    /// 注册全局色板。传 `nil` 恢复内置 `defaultLight` / `defaultDark`。
+    public static func registerColorTokensProvider(_ provider: XPColorTokensProvider?) {
+        XPThemeTokenRegistry.colorTokensProvider = provider
+        shared.rebuildSnapshot()
+    }
+
+    /// 注册全局排版。传 `nil` 恢复内置 `XPTypographyScale.default`。
+    public static func registerTypographyProvider(_ provider: XPTypographyProvider?) {
+        XPThemeTokenRegistry.typographyProvider = provider
+        shared.rebuildSnapshot()
+    }
+
     private init() {
         let storedSize = XPContentSize(rawValue: UserDefaults.standard.integer(forKey: Key.contentSize)) ?? .normal
         let storedPref = XPAppearancePreference(rawValue: UserDefaults.standard.integer(forKey: Key.appearancePreference)) ?? .system
@@ -106,6 +121,20 @@ public final class XPThemeSizeManager {
         NotificationCenter.default.post(name: .themeSizeDidChange, object: nil)
     }
 
+    private func rebuildSnapshot() {
+        let next = XPThemeSnapshot.make(
+            appearance: _resolvedAppearance,
+            contentSize: currentSnapshot.contentSize
+        )
+        let identityChanged = next.identity != currentSnapshot.identity
+        let colorsChanged = next.colors != currentSnapshot.colors
+        let typographyChanged = next.typography != currentSnapshot.typography
+        currentSnapshot = next
+        if identityChanged || colorsChanged || typographyChanged {
+            NotificationCenter.default.post(name: .themeSizeDidChange, object: nil)
+        }
+    }
+
     private static func resolvedAppearance(
         for preference: XPAppearancePreference,
         systemStyle: XPSystemInterfaceStyle
@@ -136,6 +165,8 @@ public final class XPThemeSizeManager {
     public static func resetForTesting() {
         UserDefaults.standard.removeObject(forKey: Key.contentSize)
         UserDefaults.standard.removeObject(forKey: Key.appearancePreference)
+        XPThemeTokenRegistry.resetForTesting()
+        appearanceResolveFn = nil
         shared._appearancePreference = .system
         shared._resolvedAppearance = .light
         shared.currentSnapshot = XPThemeSnapshot.make(appearance: .light, contentSize: .normal)

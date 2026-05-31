@@ -11,8 +11,11 @@
 - 新 Pod **XPThemeSize**：双维度主题（`appearance` × `contentSize`）
 - Subspec：`Core`、`Theme`、`FontSize`、`UIKit`、`Legacy`
 - `XPThemeSizeManager`、`XPThemeSnapshot`、`XPColorTokens`、`XPMetrics`
+- `registerColorTokensProvider` / `registerTypographyProvider` 自定义全局色板与排版
+- `XPColorTokens.extra`、`fromDesignTokens`、`color(named:)` 对接设计 token 表
+- `XPTypographyScale` 可注入字号表
 - `XPThemeAppearanceResolver`、`XPThemeSizeAppearanceObserver`（系统深浅色跟随）
-- Example：主题与字号设置页、Legacy API 演示
+- Example：主题与字号设置页、设计色板 Demo、Legacy API 演示
 - 单元测试：`XPThemeSizeCoreTests`、`XPThemeSizeFontSizeTests`、`XPThemeSizeUIKitTests`、`XPThemeSizeLegacyTests`
 
 ### Changed
@@ -22,6 +25,7 @@
 - 字号变更通知更名为 `themeSizeDidChangeNotification`
 - `UIView.fontSizeChangeCallBack` 更名为 `themeChangeCallback`（参数 `XPContentSize`），旧名 deprecated
 - Example 默认集成 `XPThemeSize/UIKit` + `Legacy`，移除对 1.0 Pod 的依赖
+- 移除仓库内重复目录 `XPFontSizeManage/Classes`（1.0 源码请使用 tag `1.0.0`）
 
 ### Deprecated
 

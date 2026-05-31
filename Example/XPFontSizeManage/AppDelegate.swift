@@ -18,6 +18,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window = UIWindow(frame: UIScreen.main.bounds)
         window?.rootViewController = UINavigationController(rootViewController: DemoViewController())
         window?.makeKeyAndVisible()
+        XPThemeSizeManager.registerThemeModule()
+        DemoDesignColorRegistry.installDesignColorProvider()
         if let window = window {
             XPThemeSizeAppearanceObserver.install(on: window)
         }
