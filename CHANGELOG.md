@@ -4,6 +4,29 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-06-01
+
+### Added
+
+- 新 Pod **XPThemeSize**：双维度主题（`appearance` × `contentSize`）
+- Subspec：`Core`、`Theme`、`FontSize`、`UIKit`、`Legacy`
+- `XPThemeSizeManager`、`XPThemeSnapshot`、`XPColorTokens`、`XPMetrics`
+- `XPThemeAppearanceResolver`、`XPThemeSizeAppearanceObserver`（系统深浅色跟随）
+- Example：主题与字号设置页、Legacy API 演示
+- 单元测试：`XPThemeSizeCoreTests`、`XPThemeSizeFontSizeTests`、`XPThemeSizeUIKitTests`、`XPThemeSizeLegacyTests`
+
+### Changed
+
+- **Breaking：** 主入口由 `XPFontSizeManage` 迁至 `XPThemeSize`；全局状态由 `XPFontSizeManager` 迁至 `XPThemeSizeManager`
+- `MixedResource.unfold()` 依据 `currentSnapshot.contentSize` 解析（不再读 1.0 全局 `fontSize`）
+- 字号变更通知更名为 `themeSizeDidChangeNotification`
+- `UIView.fontSizeChangeCallBack` 更名为 `themeChangeCallback`（参数 `XPContentSize`），旧名 deprecated
+- Example 默认集成 `XPThemeSize/UIKit` + `Legacy`，移除对 1.0 Pod 的依赖
+
+### Deprecated
+
+- Pod `XPFontSizeManage` 1.x：请迁移至 `XPThemeSize`；过渡期可使用 `XPThemeSize/Legacy`
+
 ## [1.0.0] - 2026-05-26
 
 ### Added
@@ -44,7 +67,8 @@
 
 - 初始版本：`XPFontSizeManager`、`MixedResource`、UIKit 扩展与 Example
 
-[Unreleased]: https://github.com/jamalping/XPFontSizeManage/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/jamalping/XPFontSizeManage/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/jamalping/XPFontSizeManage/compare/1.0.0...2.0.0
 [1.0.0]: https://github.com/jamalping/XPFontSizeManage/releases/tag/1.0.0
 [0.1.0]: https://github.com/jamalping/XPFontSizeManage/releases/tag/0.1.0
 [0.0.10]: https://github.com/jamalping/XPFontSizeManage/releases/tag/0.0.10

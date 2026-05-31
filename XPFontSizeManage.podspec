@@ -2,12 +2,13 @@ Pod::Spec.new do |s|
 
   s.name         = "XPFontSizeManage"
   s.version      = "1.0.0"
-  s.summary      = "UIKit library for normal/large font mode with automatic UI refresh."
+  s.summary      = "[Deprecated] Use XPThemeSize 2.0 — UIKit normal/large font mode."
 
   s.description  = <<-DESC
-    XPFontSizeManage helps iOS apps switch between normal and large UI configurations
-    (fonts, colors, corner radius, insets) with UserDefaults persistence and
-    NotificationCenter-driven updates across UILabel, UIButton, UIView, CALayer, and more.
+    DEPRECATED: This pod is superseded by XPThemeSize 2.0 (appearance + contentSize).
+    New projects should use `pod 'XPThemeSize/UIKit'`. For minimal migration, use
+    `pod 'XPThemeSize/Legacy'` with the new pod. XPFontSizeManage 1.0 remains available
+    for existing apps but will receive only critical fixes.
   DESC
 
   s.homepage     = "https://github.com/jamalping/XPFontSizeManage"
