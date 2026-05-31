@@ -5,7 +5,8 @@ source 'https://cdn.cocoapods.org/'
 
 target 'XPFontSizeManage_Example' do
 
-  pod 'XPThemeSize/Core', :path => '../'
+  pod 'XPThemeSize', :subspecs => ['Core', 'FontSize'], :path => '../'
+  pod 'XPFontSizeManage', :path => '../' # TODO(Task 5): remove after UIKit migration
 
   target 'XPFontSizeManage_Tests' do
     inherit! :search_paths
