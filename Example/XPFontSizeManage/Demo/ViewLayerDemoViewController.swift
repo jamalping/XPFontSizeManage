@@ -3,7 +3,7 @@
 //
 
 import UIKit
-import XPFontSizeManage
+import XPThemeSize
 
 class ViewLayerDemoViewController: UIViewController {
     private let statusLabel = UILabel()
@@ -41,7 +41,7 @@ class ViewLayerDemoViewController: UIViewController {
         }
         view.addSubview(demoView)
 
-        demoView.fontSizeChangeCallBack = { [weak self] _ in
+        demoView.themeChangeCallback = { [weak self] _ in
             self?.applyCurrentModeAppearance()
         }
 
@@ -59,14 +59,14 @@ class ViewLayerDemoViewController: UIViewController {
     }
 
     private func applyCurrentModeAppearance() {
-        let isLarge = XPFontSizeManager.isLargeFont
+        let isLarge = XPThemeSizeManager.shared.isLargeContent
         statusLabel.text = "当前模式：\(DemoHelpers.currentModeText)"
         infoLabel.text = "UIView 回调\n透明度：\(isLarge ? "1.0（大号）" : "0.7（普通）")"
         demoView.alpha = isLarge ? 1.0 : 0.7
     }
 
     @objc private func toggle() {
-        XPFontSizeManager.switchFontSize()
+        XPThemeSizeManager.shared.switchContentSize()
         applyCurrentModeAppearance()
     }
 }

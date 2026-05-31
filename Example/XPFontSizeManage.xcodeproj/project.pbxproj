@@ -14,6 +14,7 @@
 		006011032EB20C5B00397B89 /* DemoHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006011022EB20C5B00397B89 /* DemoHelpers.swift */; };
 		006011062EB20C5C00397B89 /* XPThemeSizeCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006011052EB20C5C00397B89 /* XPThemeSizeCoreTests.swift */; };
 		006011082EB20C5D00397B89 /* XPThemeSizeFontSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006011072EB20C5D00397B89 /* XPThemeSizeFontSizeTests.swift */; };
+		0060110A2EB20C5E00397B89 /* XPThemeSizeUIKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006011092EB20C5E00397B89 /* XPThemeSizeUIKitTests.swift */; };
 		31D2AA56F4162E001F9BEC0F /* Pods_XPFontSizeManage_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFECE79EE9878EDC24E24A10 /* Pods_XPFontSizeManage_Tests.framework */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* DemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* DemoViewController.swift */; };
@@ -42,6 +43,7 @@
 		006011022EB20C5B00397B89 /* DemoHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoHelpers.swift; sourceTree = "<group>"; };
 		006011052EB20C5C00397B89 /* XPThemeSizeCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPThemeSizeCoreTests.swift; sourceTree = "<group>"; };
 		006011072EB20C5D00397B89 /* XPThemeSizeFontSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPThemeSizeFontSizeTests.swift; sourceTree = "<group>"; };
+		006011092EB20C5E00397B89 /* XPThemeSizeUIKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPThemeSizeUIKitTests.swift; sourceTree = "<group>"; };
 		1FCEF72F1F9FB521B6BAFCD7 /* Pods-XPFontSizeManage_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Tests.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Tests/Pods-XPFontSizeManage_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		486F1DE3FC61CF7B8A81182A /* Pods-XPFontSizeManage_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-XPFontSizeManage_Example.release.xcconfig"; path = "Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example.release.xcconfig"; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* XPFontSizeManage_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XPFontSizeManage_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -144,6 +146,7 @@
 			children = (
 				006011052EB20C5C00397B89 /* XPThemeSizeCoreTests.swift */,
 				006011072EB20C5D00397B89 /* XPThemeSizeFontSizeTests.swift */,
+				006011092EB20C5E00397B89 /* XPThemeSizeUIKitTests.swift */,
 				607FACEB1AFB9204008FA782 /* Tests.swift */,
 				607FACE91AFB9204008FA782 /* Supporting Files */,
 			);
@@ -298,12 +301,10 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-XPFontSizeManage_Example/Pods-XPFontSizeManage_Example-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/XPFontSizeManage/XPFontSizeManage.framework",
 				"${BUILT_PRODUCTS_DIR}/XPThemeSize/XPThemeSize.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/XPFontSizeManage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/XPThemeSize.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -378,6 +379,7 @@
 			files = (
 				006011062EB20C5C00397B89 /* XPThemeSizeCoreTests.swift in Sources */,
 				006011082EB20C5D00397B89 /* XPThemeSizeFontSizeTests.swift in Sources */,
+				0060110A2EB20C5E00397B89 /* XPThemeSizeUIKitTests.swift in Sources */,
 				607FACEC1AFB9204008FA782 /* Tests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

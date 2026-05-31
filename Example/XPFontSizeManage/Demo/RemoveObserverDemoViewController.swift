@@ -3,7 +3,7 @@
 //
 
 import UIKit
-import XPFontSizeManage
+import XPThemeSize
 
 class RemoveObserverDemoViewController: UIViewController {
     private let infoLabel = UILabel()
@@ -86,7 +86,7 @@ class RemoveObserverDemoViewController: UIViewController {
         removeButton.addTarget(self, action: #selector(removeObserve), for: .touchUpInside)
         switchButton.addTarget(self, action: #selector(toggleSize), for: .touchUpInside)
 
-        view.fontSizeChangeCallBack = { [weak self] _ in
+        view.themeChangeCallback = { [weak self] _ in
             self?.refreshModeStatus()
         }
     }
@@ -107,7 +107,7 @@ class RemoveObserverDemoViewController: UIViewController {
     }
 
     @objc private func toggleSize() {
-        XPFontSizeManager.switchFontSize()
+        XPThemeSizeManager.shared.switchContentSize()
         refreshModeStatus()
     }
 }

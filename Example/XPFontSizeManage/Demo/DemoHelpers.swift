@@ -4,12 +4,12 @@
 //
 
 import UIKit
-import XPFontSizeManage
+import XPThemeSize
 
 enum DemoHelpers {
 
     static var currentModeText: String {
-        XPFontSizeManager.isLargeFont ? "大号" : "普通"
+        XPThemeSizeManager.shared.isLargeContent ? "大号" : "普通"
     }
 
     static func applyDemoBackground(to view: UIView) {

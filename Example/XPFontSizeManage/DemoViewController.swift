@@ -4,7 +4,7 @@
 //
 
 import UIKit
-import XPFontSizeManage
+import XPThemeSize
 
 class DemoViewController: UIViewController {
     private let tableView = UITableView(frame: .zero, style: .plain)
@@ -17,7 +17,7 @@ class DemoViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "XPFontSizeManage"
+        title = "XPThemeSize"
         DemoHelpers.applyDemoBackground(to: view)
         setupTableView()
         DemoHelpers.addToggleButton(to: self, action: #selector(toggleSize))
@@ -38,7 +38,7 @@ class DemoViewController: UIViewController {
     }
 
     @objc private func toggleSize() {
-        XPFontSizeManager.switchFontSize()
+        XPThemeSizeManager.shared.switchContentSize()
         updateModeDisplay()
     }
 }

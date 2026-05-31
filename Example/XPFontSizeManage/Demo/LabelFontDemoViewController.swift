@@ -3,7 +3,7 @@
 //
 
 import UIKit
-import XPFontSizeManage
+import XPThemeSize
 
 class LabelFontDemoViewController: UIViewController {
     private let statusLabel = UILabel()
@@ -83,7 +83,7 @@ class LabelFontDemoViewController: UIViewController {
     }
 
     @objc private func toggle() {
-        XPFontSizeManager.switchFontSize()
+        XPThemeSizeManager.shared.switchContentSize()
         refreshModeStatus()
     }
 }
