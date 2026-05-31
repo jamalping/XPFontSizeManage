@@ -21,21 +21,6 @@ public struct XPColorTokens {
         self.separator = separator
     }
 
-    public static let defaultLight = XPColorTokens(
-        background: .white,
-        textPrimary: .black,
-        textSecondary: .darkGray,
-        accent: .systemBlue,
-        separator: .lightGray
-    )
-
-    public static let defaultDark = XPColorTokens(
-        background: .black,
-        textPrimary: .white,
-        textSecondary: .lightGray,
-        accent: .systemBlue,
-        separator: .darkGray
-    )
 }
 
 public enum XPTextStyle {
@@ -95,7 +80,7 @@ public struct XPThemeSnapshot {
         XPThemeSnapshot(
             effectiveAppearance: appearance,
             contentSize: contentSize,
-            colors: appearance == .dark ? .defaultDark : .defaultLight,
+            colors: XPColorTokens.colors(for: appearance),
             typography: XPTypography(contentSize: contentSize),
             metrics: contentSize == .large ? .large : .normal
         )

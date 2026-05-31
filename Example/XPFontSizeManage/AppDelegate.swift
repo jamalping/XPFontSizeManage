@@ -4,6 +4,7 @@
 //
 
 import UIKit
+import XPThemeSize
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -17,6 +18,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window = UIWindow(frame: UIScreen.main.bounds)
         window?.rootViewController = UINavigationController(rootViewController: DemoViewController())
         window?.makeKeyAndVisible()
+        if let window = window {
+            XPThemeSizeAppearanceObserver.install(on: window)
+        }
         return true
     }
 }

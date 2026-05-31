@@ -41,12 +41,21 @@ public final class XPThemeSizeManager {
 
     private var _appearancePreference: XPAppearancePreference
     private var _resolvedAppearance: XPAppearance
+    private var _lastSystemStyle: XPSystemInterfaceStyle = .unspecified
+
+    private static var appearanceResolveFn: ((XPAppearancePreference, XPSystemInterfaceStyle) -> XPAppearance)?
+
+    public static func registerThemeAppearanceResolver(
+        _ resolver: @escaping (XPAppearancePreference, XPSystemInterfaceStyle) -> XPAppearance
+    ) {
+        appearanceResolveFn = resolver
+    }
 
     private init() {
         let storedSize = XPContentSize(rawValue: UserDefaults.standard.integer(forKey: Key.contentSize)) ?? .normal
         let storedPref = XPAppearancePreference(rawValue: UserDefaults.standard.integer(forKey: Key.appearancePreference)) ?? .system
         _appearancePreference = storedPref
-        _resolvedAppearance = XPThemeSizeManager.resolvedAppearance(for: storedPref, systemStyle: .unspecified)
+        _resolvedAppearance = Self.resolvedAppearance(for: storedPref, systemStyle: _lastSystemStyle)
         currentSnapshot = XPThemeSnapshot.make(appearance: _resolvedAppearance, contentSize: storedSize)
     }
 
@@ -55,8 +64,9 @@ public final class XPThemeSizeManager {
     }
 
     public func refreshAppearance(for style: XPSystemInterfaceStyle) {
+        _lastSystemStyle = style
         guard _appearancePreference == .system else { return }
-        let resolved = XPThemeSizeManager.appearance(from: style)
+        let resolved = Self.appearance(from: style)
         guard resolved != _resolvedAppearance else { return }
         _resolvedAppearance = resolved
         publishSnapshot()
@@ -78,7 +88,7 @@ public final class XPThemeSizeManager {
         guard preference != _appearancePreference else { return }
         _appearancePreference = preference
         UserDefaults.standard.set(preference.rawValue, forKey: Key.appearancePreference)
-        _resolvedAppearance = XPThemeSizeManager.resolvedAppearance(for: preference, systemStyle: .unspecified)
+        _resolvedAppearance = Self.resolvedAppearance(for: preference, systemStyle: _lastSystemStyle)
         publishSnapshot()
     }
 
@@ -100,6 +110,9 @@ public final class XPThemeSizeManager {
         for preference: XPAppearancePreference,
         systemStyle: XPSystemInterfaceStyle
     ) -> XPAppearance {
+        if let appearanceResolveFn {
+            return appearanceResolveFn(preference, systemStyle)
+        }
         switch preference {
         case .light:
             return .light

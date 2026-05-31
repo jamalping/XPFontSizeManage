@@ -6,6 +6,7 @@ final class XPThemeSizeCoreTests: XCTestCase {
     override func setUp() {
         super.setUp()
         XPThemeSizeManager.resetForTesting()
+        XPThemeSizeManager.registerThemeModule()
     }
 
     func testDefaultSnapshotIsLightNormal() {
@@ -25,6 +26,14 @@ final class XPThemeSizeCoreTests: XCTestCase {
         let manager = XPThemeSizeManager.shared
         manager.appearancePreference = .dark
         XCTAssertEqual(manager.currentSnapshot.effectiveAppearance, .dark)
+        XCTAssertEqual(manager.currentSnapshot.colors, XPColorTokens.defaultDark)
+    }
+
+    func testAppearanceResolverSystemDark() {
+        XCTAssertEqual(
+            XPThemeAppearanceResolver.resolve(preference: .system, systemStyle: .dark),
+            .dark
+        )
     }
 
     func testSameContentSizeDoesNotPostDuplicateNotification() {
