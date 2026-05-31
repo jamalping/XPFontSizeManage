@@ -9,10 +9,12 @@ import XPThemeSize
 class DemoViewController: UIViewController {
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let demos: [(title: String, subtitle: String, vc: UIViewController.Type)] = [
+        ("主题与字号设置", "appearance × contentSize · Snapshot", ThemeSettingsDemoViewController.self),
         ("UILabel / UITextView / UITextField", "fontSize · xp.fontSize · XPFont", LabelFontDemoViewController.self),
         ("UIButton", "分状态字体 / 颜色 / imageEdgeInsets", ButtonDemoViewController.self),
         ("UIView & CALayer", "回调 · 圆角 · 边框", ViewLayerDemoViewController.self),
-        ("移除监听", "动态绑定与 fontSize = nil", RemoveObserverDemoViewController.self)
+        ("移除监听", "动态绑定与 fontSize = nil", RemoveObserverDemoViewController.self),
+        ("1.0 兼容 API", "XPFontSizeManager · FontSize", LegacyApiDemoViewController.self)
     ]
 
     override func viewDidLoad() {
@@ -33,7 +35,7 @@ class DemoViewController: UIViewController {
     }
 
     private func updateModeDisplay() {
-        navigationItem.prompt = "当前模式：\(DemoHelpers.currentModeText)"
+        navigationItem.prompt = DemoHelpers.statusPromptText
         tableView.reloadData()
     }
 

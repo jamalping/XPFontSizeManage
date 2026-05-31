@@ -12,6 +12,30 @@ enum DemoHelpers {
         XPThemeSizeManager.shared.isLargeContent ? "大号" : "普通"
     }
 
+    static var statusPromptText: String {
+        let manager = XPThemeSizeManager.shared
+        return "外观：\(appearanceLabel(manager.appearancePreference)) · 字号：\(currentModeText)"
+    }
+
+    static func appearanceLabel(_ preference: XPAppearancePreference) -> String {
+        switch preference {
+        case .system: return "跟随系统"
+        case .light: return "浅色"
+        case .dark: return "深色"
+        }
+    }
+
+    static func snapshotDescription(_ snapshot: XPThemeSnapshot) -> String {
+        let appearance = snapshot.effectiveAppearance == .dark ? "dark" : "light"
+        let size = snapshot.contentSize == .large ? "large" : "normal"
+        return """
+        currentSnapshot
+        · effectiveAppearance: \(appearance)
+        · contentSize: \(size)
+        · metrics.largeCorner: \(snapshot.metrics.cornerRadiusLarge)
+        """
+    }
+
     static func applyDemoBackground(to view: UIView) {
         if #available(iOS 13.0, *) {
             view.backgroundColor = .systemBackground
