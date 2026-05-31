@@ -257,7 +257,7 @@ XPFontSizeManage/                 # 仓库名保持不变
 │   ├── FontSize/                 # MixedResource、XPFont
 │   ├── UIKit/                    # 控件扩展
 │   └── Legacy/                   # 1.x API 兼容
-├── XPFontSizeManage/Classes/     # 1.0 源码（2.0 发布后逐步下线）
+├── XPFontSizeManage.podspec      # 1.0 已废弃（源码见 git tag 1.0.0）
 └── Example/
 ```
 

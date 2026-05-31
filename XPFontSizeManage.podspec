@@ -22,6 +22,8 @@ Pod::Spec.new do |s|
   s.platform     = :ios, "9.0"
   s.swift_version = "5.0"
 
-  s.source_files = "XPFontSizeManage/Classes/**/*"
+  # 1.0 源码仅保留在 git tag 1.0.0；本分支请使用 XPThemeSize 2.0
+  s.source_files = []
+  s.dependency "XPThemeSize/Legacy", "~> 2.0"
 
 end
